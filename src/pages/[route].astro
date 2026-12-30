@@ -1,5 +1,6 @@
 ---
 import { seoRoutesData, type SeoRouteItem } from "@/data/seoRoutesData";
+import { INDEXED_SEO_ROUTE_SLUGS, CANONICAL_OVERRIDES } from "@/data/seoIndexPolicy";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header/Header.astro";
 import Footer from "@/components/Footer/Footer.astro";
@@ -83,6 +84,12 @@ const allFaqs = [
 
 const faqSchema = generateFAQSchema(allFaqs);
 
+const isIndexed = INDEXED_SEO_ROUTE_SLUGS.has(route.slug);
+const canonicalPath = CANONICAL_OVERRIDES[route.slug] ?? `/${route.slug}/`;
+const shortMetaDescription = `${route.from} to ${route.to} taxi from ₹${route.sedanFare.toLocaleString('en-IN')}. ${route.distanceKm} km (${route.estimatedTime}). Ertiga ₹${route.suvFare.toLocaleString('en-IN')}, Crysta ₹${route.crystaFare.toLocaleString('en-IN')}. 24/7 AC cab.`;
+const displayTitle = route.slug === "pushkar-to-ajmer-railway-station-drop-taxi"
+  ? "Pushkar to Ajmer Railway Station Drop Taxi | Cab Fare ₹700"
+  : route.title;
 const breadcrumbSchema = generateBreadcrumbSchema([
   { name: "Home", url: `${business.website}/` },
   { name: "Taxi Routes", url: `${business.website}/routes/` },
@@ -119,9 +126,10 @@ const timingSlots = [
 ---
 
 <Layout
-  title={route.title}
-  description={route.metaDescription}
-  canonicalPath={`/${route.slug}/`}
+  title={displayTitle}
+  description={shortMetaDescription}
+  canonicalPath={canonicalPath}
+  robotsContent={isIndexed ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, follow"}
   schemaMarkup={[serviceSchema, faqSchema, breadcrumbSchema]}
 >
   <Header />
@@ -544,28 +552,7 @@ const timingSlots = [
       </div>
     </section>
 
-    <!-- Official FAQs Component -->
-    <FAQ items={route.faqs} title={`Frequently Asked Questions — ${route.from} to ${route.to}`} subtitle="Clear Answers Before You Travel" />
-
-    <!-- Bottom CTA Banner -->
-    <section class="bottom-cta-banner">
-      <div class="container text-center">
-        <h2>Ready to Travel from {route.from} to {route.to}?</h2>
-        <p>Book with Ajmer's verified chauffeur service since 2008. Punctual doorstep pickup, clean air-conditioned vehicles, and honest direct operator pricing.</p>
-        <div class="bottom-cta-row">
-          <a href={waSedan} target="_blank" rel="noopener noreferrer" class="btn btn--gold">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.178.181-.077.355.101.174.449.741.964 1.2.662.591 1.221.774 1.394.861.173.087.275.072.376-.044.101-.116.433-.506.549-.68.116-.174.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.044.073.044.42-.1 1.016z"/></svg>
-            <span>Book Cab on WhatsApp</span>
-          </a>
-          <a href={`tel:${business.phone}`} class="btn btn--outline-white">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-            <span>Call: {business.phoneFormatted}</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- People Also Ask / FAQ Section -->
+    <!-- Single Merged People Also Ask / FAQ Section -->
     <FAQ items={allFaqs} title={`${route.from} to ${route.to} Taxi FAQs`} subtitle="People Also Ask" />
   </main>
 

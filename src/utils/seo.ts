@@ -111,7 +111,7 @@ export function generateLocalBusinessSchema() {
           "itemOffered": {
             "@type": "Service",
             "name": "Ajmer to Sarwar Sharif Dargah Taxi",
-            "description": "Dedicated pilgrimage cab to Hazrat Khwaja Fakhruddin Chishti Dargah at Sarwar Sharif with waiting time included from ₹1,500"
+            "description": "Dedicated pilgrimage cab to Hazrat Khwaja Fakhruddin Chishti Dargah at Sarwar Sharif (₹1,500 one-way / ₹2,000 round-trip with Ziyarat wait)"
           },
           "price": "1500",
           "priceCurrency": "INR"

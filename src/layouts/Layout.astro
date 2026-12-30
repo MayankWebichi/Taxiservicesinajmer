@@ -11,6 +11,8 @@ export interface Props {
   ogImage?: string;
   schemaMarkup?: Record<string, any> | Array<Record<string, any>>;
   noIndex?: boolean;
+  robotsContent?: string;
+  preloadHero?: boolean;
 }
 
 const {
@@ -19,11 +21,14 @@ const {
   canonicalPath = "",
   ogImage = "/images/logo-seal.png",
   schemaMarkup,
-  noIndex = false
+  noIndex = false,
+  robotsContent,
+  preloadHero = false
 } = Astro.props;
 
 const siteUrl = business.website;
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
+const resolvedRobots = robotsContent ?? (noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
 const localBusinessSchema = generateLocalBusinessSchema();
 const websiteSearchSchema = generateWebSiteSearchSchema();
@@ -44,11 +49,7 @@ const websiteSearchSchema = generateWebSiteSearchSchema();
   <link rel="canonical" href={canonicalUrl} />
 
   <!-- Robots -->
-  {noIndex ? (
-    <meta name="robots" content="noindex, nofollow" />
-  ) : (
-    <meta name="robots" content="index, follow" />
-  )}
+  <meta name="robots" content={resolvedRobots} />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -94,8 +95,9 @@ const websiteSearchSchema = generateWebSiteSearchSchema();
     />
   </noscript>
 
-  <!-- Preload Critical Above-the-fold Hero Image -->
-  <link rel="preload" as="image" href="/images/hero-top-car.webp" type="image/webp" fetchpriority="high" />
+  {preloadHero && (
+    <link rel="preload" as="image" href="/images/hero-top-car.webp" type="image/webp" fetchpriority="high" />
+  )}
 
   <!-- LocalBusiness Schema (Global) -->
   <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />

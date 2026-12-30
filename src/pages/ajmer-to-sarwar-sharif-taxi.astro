@@ -9,8 +9,8 @@ import { business } from "@/data/business";
 import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
 import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from "@/utils/seo";
 
-const pageTitle = "Ajmer to Sarwar Sharif Taxi Fare ₹1,500 | Cab Rates (Dzire, Ertiga & Crysta)";
-const pageDescription = "Affordable Ajmer to Sarwar Sharif taxi fare starting from ₹1,500 (one-way) and ₹2,000 (round-trip with 3 hrs Ziyarat wait-time). Sedan, Ertiga & Innova Crysta. 24/7 booking: +91 77373 14538.";
+const pageTitle = "Ajmer to Sarwar Sharif Taxi Fare (₹1,500 One-Way / ₹2,000 Return)";
+const pageDescription = "Ajmer to Sarwar Sharif distance is 62 km (1.5 hrs). Taxi fare ₹1,500 one-way or ₹2,000 return (3 hr Ziyarat wait). Ertiga ₹2,500. Call: +91 77373 14538.";
 
 const waSedan = createWhatsAppBookingUrl({
   pickup: "Ajmer",
@@ -68,6 +68,11 @@ const sarwarFaqs = [
   {
     question: "How far is Sarwar Sharif from Ajmer and how long does the drive take?",
     answer: "Sarwar Sharif (also called Sarwad) is approximately 62 km southeast of Ajmer city via the Nasirabad - Kekri highway corridor. The drive takes around 1 hour 15 minutes to 1.5 hours in a comfortable AC cab.",
+    category: "Routes" as const
+  },
+  {
+    question: "What is the Sarwar Sharif to Kishangarh Dumping Yard distance?",
+    answer: "The road distance from Sarwar Sharif (Sarwad) to Kishangarh Marble Dumping Yard is approximately 95 km (via SH 26 and NH 48, ~2 hours by AC cab). Many pilgrims combine Ajmer Sharif, Sarwar Sharif, and Kishangarh Dumping Yard in one full-day cab tour.",
     category: "Routes" as const
   },
   {
@@ -167,6 +172,7 @@ const breadcrumbSchema = generateBreadcrumbSchema([
               </div>
               <div class="ai-inclusions-list">
                 <div class="ai-inc-item"><strong>Highway Route:</strong> Ajmer City / Railway Station ➔ Nasirabad Bypass ➔ Srinagar Road ➔ Kekri Highway ➔ Sarwar Sharif Dargah</div>
+                <div class="ai-inc-item"><strong>Key Distances:</strong> Ajmer → Sarwar Sharif: <strong>62 km (1.5 hrs)</strong> • Railway Station → Sarwar Sharif: <strong>64 km</strong> • <strong>Sarwar Sharif → Kishangarh Dumping Yard: ~95 km (2 hrs)</strong> • Pushkar → Sarwar Sharif: <strong>76 km</strong></div>
                 <div class="ai-inc-item"><strong>What is Included:</strong> 100% AC commercial cab, fuel expenses, driver allowance, and 2–3 hours Dargah parking wait-time.</div>
                 <div class="ai-inc-item"><strong>What is Extra:</strong> Highway toll charges at actuals (~₹60) and entry/parking receipts if applicable.</div>
                 <div class="ai-inc-item"><strong>Booking Policy:</strong> ₹0 advance deposit required. Pay chauffeur directly via cash or UPI upon completing your return drop.</div>
