@@ -1,0 +1,146 @@
+---
+import BlogArticleLayout from "@/components/Blog/BlogArticleLayout.astro";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+
+const waBook = createWhatsAppBookingUrl({
+  pickup: "Ajmer",
+  tripType: "Local / Outstation Cab Booking",
+  customMessage: "Hello! I checked your guide about Ola, Uber & Rapido in Ajmer and want to book a verified AC cab. Please confirm availability."
+});
+
+const faqs = [
+  {
+    question: "Is Ola or Uber available in Ajmer?",
+    answer: "Ola and Uber have very limited, unpredictable driver availability in Ajmer. Riders frequently face long wait times, sudden cancellations on Pushkar or railway station pickups, and off-app cash demands. Pre-booking with a direct local fleet (+91 77373 14538) guarantees a confirmed AC cab 24/7."
+  },
+  {
+    question: "Which taxi app works in Ajmer?",
+    answer: "No single ride-hailing app works reliably across all of Ajmer and Pushkar 24/7. MakeMyTrip and Goibibo work for advance intercity bookings (often with 15–25% commission markups), while direct WhatsApp/call booking with Taxi Services in Ajmer delivers instant confirmation at lower direct operator rates."
+  },
+  {
+    question: "Is Rapido in Ajmer?",
+    answer: "Rapido bike-taxis and autos operate only sporadically inside central Ajmer. They are unsuitable for families, elderly pilgrims, luggage, Pushkar Ghati mountain roads, or airport transfers. For safe AC travel, local cabs start at ₹200 (Dargah drop) and ₹700 (Pushkar)."
+  },
+  {
+    question: "How can I book a taxi in Ajmer?",
+    answer: "Call or WhatsApp our 24/7 dispatch desk at +91 77373 14538 with your pickup point, destination, date, and passenger count. You get verified driver and cab details in advance and pay ₹0 until drop-off."
+  },
+  {
+    question: "Which is the cheapest taxi service in Ajmer?",
+    answer: "Direct local operators without platform commission are consistently cheapest: Taxi Services in Ajmer starts from ₹10/km (hatchback), ₹11/km (sedan), ₹700 Ajmer–Pushkar, ₹800 Kishangarh Airport, and ₹1,999 Ajmer–Jaipur fixed."
+  }
+];
+---
+
+<BlogArticleLayout
+  pageTitle="Is Ola, Uber or Rapido Available in Ajmer? (2026 Taxi App Guide)"
+  pageDescription="Is Ola or Uber available in Ajmer? Which taxi app works in Ajmer & is Rapido available? Honest 2026 comparison + cheapest 24/7 cab contact."
+  canonicalPath="/blog/is-ola-uber-rapido-available-in-ajmer-2026/"
+  category="Operator Comparison"
+  publishDate="2026-12-30"
+  formattedDate="December 30, 2026"
+  readTime="6 min read"
+  headline="Is Ola, Uber or Rapido Available in Ajmer? Honest 2026 Guide"
+  lead="Landing at Ajmer Junction or planning a trip to Pushkar and wondering which taxi app actually works in Ajmer? Here is the real ground truth on Ola, Uber, Rapido, MakeMyTrip, Goibibo, and how to book the cheapest verified 24/7 cab."
+  breadcrumbLabel="Ola, Uber & Rapido in Ajmer"
+  sidebarPill="24/7 Local Alternative"
+  sidebarCtaTitle="Guaranteed AC Cab in Ajmer"
+  sidebarCtaDesc="Zero app cancellations or surge pricing! Local drops ₹200+, Pushkar ₹700, Jaipur ₹1,999. Pay after your ride."
+  sidebarWaUrl={waBook}
+  faqs={faqs}
+>
+  <div class="toc-box">
+    <h2 class="toc-title">Quick Answers</h2>
+    <ol class="toc-list">
+      <li><a href="#ola-uber">1. Is Ola or Uber Available in Ajmer?</a></li>
+      <li><a href="#rapido">2. Is Rapido Available in Ajmer?</a></li>
+      <li><a href="#comparison">3. Taxi Apps vs Direct Local Fleet (2026 Comparison Table)</a></li>
+      <li><a href="#how-to-book">4. How to Book the Cheapest 24/7 Taxi in Ajmer</a></li>
+      <li><a href="#faqs">5. Frequently Asked Questions (FAQs)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="ola-uber">1. Is Ola or Uber Available in Ajmer?</h2>
+  <p>
+    <strong>Short answer:</strong> Technically listed, practically unreliable. While Uber and Ola show Ajmer on their city maps, actual yellow-plate driver supply is very thin — especially for:
+  </p>
+  <ul>
+    <li><strong>Ajmer Junction Railway Station late-night &amp; early-morning arrivals</strong> (11:00 PM – 6:00 AM).</li>
+    <li><strong>Pushkar &amp; Kishangarh Airport transfers</strong> — app drivers frequently cancel once they see the destination or demand extra cash for the empty return drive over Pushkar Ghati.</li>
+    <li><strong>Urs festival &amp; Pushkar Camel Fair peak dates</strong> — heavy surge multipliers or "No cabs available."</li>
+  </ul>
+
+  <h2 id="rapido">2. Is Rapido in Ajmer?</h2>
+  <p>
+    Rapido operates sporadically inside central Ajmer lanes for solo short hops. However, for <strong>families, senior pilgrims visiting Dargah Sharif, travelers carrying suitcases, or Pushkar/outstation trips</strong>, a two-wheeler or open auto isn't safe or comfortable. For just ₹200–₹300, a private AC cab gives doorstep drop from Ajmer Railway Station to Dargah approach.
+  </p>
+
+  <h2 id="comparison">3. Which Taxi App Works in Ajmer? (2026 Honest Comparison)</h2>
+  <div class="table-wrap">
+    <table class="blog-table">
+      <thead>
+        <tr>
+          <th>Option</th>
+          <th>24/7 Availability</th>
+          <th>Fixed Price (No Surge)</th>
+          <th>Pushkar &amp; Outstation</th>
+          <th>Commission / Markup</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Uber / Ola</strong></td>
+          <td>Limited / Rare at night</td>
+          <td>No (Dynamic surge)</td>
+          <td>Frequent cancellations</td>
+          <td>20–30% aggregator fee</td>
+        </tr>
+        <tr>
+          <td><strong>Rapido</strong></td>
+          <td>City center only</td>
+          <td>Partial</td>
+          <td>Not suitable</td>
+          <td>Solo bike/auto only</td>
+        </tr>
+        <tr>
+          <td><strong>MakeMyTrip / Goibibo</strong></td>
+          <td>Advance booking only</td>
+          <td>Yes (prepaid)</td>
+          <td>Yes (outsourced drivers)</td>
+          <td>15–25% portal margin</td>
+        </tr>
+        <tr>
+          <td><strong>Taxi Services in Ajmer (Direct)</strong></td>
+          <td class="price-val">Yes — 24/7 Guaranteed</td>
+          <td class="price-val">Yes — Fixed ₹0 Advance</td>
+          <td class="price-val">Yes — All Rajasthan</td>
+          <td class="price-val">0% Direct Fleet Rate</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cta-inline">
+    <div>
+      <h3>Skip App Cancellations — Book Direct in 30 Seconds</h3>
+      <p>Verified yellow-plate AC cabs serving Ajmer since 2008. Call <strong>+91 77373 14538</strong> or WhatsApp anytime.</p>
+    </div>
+    <a href={waBook} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Book Verified Cab &rarr;</a>
+  </div>
+
+  <h2 id="how-to-book">4. How to Book the Cheapest 24/7 Taxi in Ajmer</h2>
+  <div class="info-card info-card--gold">
+    <h4>✅ 2026 Direct Fixed Fare Highlights</h4>
+    <ul>
+      <li>• <strong>Ajmer Station → Dargah Sharif (2.5 km):</strong> ₹200–₹300 AC cab</li>
+      <li>• <strong>Ajmer → Pushkar One-Way (15 km):</strong> ₹700 Fixed (Dzire/Etios)</li>
+      <li>• <strong>Ajmer → Kishangarh Airport (30 km):</strong> ₹800 Fixed</li>
+      <li>• <strong>Ajmer → Sarwar Sharif Dargah (62 km):</strong> ₹1,500 one-way / ₹2,000 return (with Ziyarat wait)</li>
+      <li>• <strong>Ajmer → Jaipur One-Way (135 km):</strong> ₹1,999 Fixed via NH 48</li>
+      <li>• <strong>Outstation Per-KM Rate:</strong> Hatchbacks from ₹10/km · Sedans ₹11/km · Ertiga ₹13/km · Innova Crysta ₹18/km</li>
+    </ul>
+  </div>
+  <p>
+    Explore our <a href="/one-way-taxi-ajmer/">One-Way Taxi Ajmer</a> rates, <a href="/outstation/">Outstation Cabs from Ajmer</a>, <a href="/ajmer-railway-station-taxi/">Ajmer Railway Station Taxi</a> guide, or compare full operator standards in <a href="/blog/best-taxi-service-ajmer-2026/">Best Taxi Service in Ajmer 2026</a>.
+  </p>
+</BlogArticleLayout>

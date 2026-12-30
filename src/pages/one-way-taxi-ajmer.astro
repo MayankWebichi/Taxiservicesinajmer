@@ -9,7 +9,7 @@ import { business } from "@/data/business";
 import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
 import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from "@/utils/seo";
 
-const pageTitle = "One-Way Taxi Ajmer | Book One Side Cab ₹11/km — Taxi Services in Ajmer (2026)";
+const pageTitle = "One Way Taxi Ajmer | Zero Return Fare · From ₹11/km (24/7 Cabs)";
 const pageDescription = "One-way taxi from Ajmer across Rajasthan & India from ₹11/km. Pay one side only — zero return charge. 24/7 AC cabs: +91 77373 14538.";
 
 const waJaipur  = createWhatsAppBookingUrl({ pickup: "Ajmer", destination: "Jaipur", vehicle: "Sedan (One-Way)", tripType: "One Way" });
@@ -22,11 +22,11 @@ const serviceSchema = generateServiceSchema(
 );
 
 const routes = [
-  { to: "Jaipur", km: "135 km", time: "2.5 hrs", sedan: "₹1,800", ertiga: "₹2,800", crysta: "₹4,500" },
-  { to: "Pushkar", km: "14 km", time: "30 min", sedan: "₹700", ertiga: "₹1,200", crysta: "₹1,500" },
-  { to: "Jodhpur", km: "200 km", time: "3.5 hrs", sedan: "₹2,800", ertiga: "₹4,200", crysta: "₹5,500" },
-  { to: "Udaipur", km: "265 km", time: "4.5 hrs", sedan: "₹3,500", ertiga: "₹5,200", crysta: "₹6,500" },
-  { to: "Delhi", km: "395 km", time: "6.5 hrs", sedan: "₹5,500", ertiga: "₹8,000", crysta: "₹9,500" },
+  { to: "Jaipur", km: "135 km", time: "2.5 hrs", sedan: "₹1,999", ertiga: "₹3,000", crysta: "₹4,500" },
+  { to: "Pushkar", km: "15 km", time: "30 min", sedan: "₹700", ertiga: "₹1,200", crysta: "₹1,800" },
+  { to: "Jodhpur", km: "205 km", time: "4 hrs", sedan: "₹3,500", ertiga: "₹4,500", crysta: "₹6,000" },
+  { to: "Udaipur", km: "265 km", time: "4.5 hrs", sedan: "₹4,500", ertiga: "₹6,500", crysta: "₹8,500" },
+  { to: "Delhi", km: "390 km", time: "6.5 hrs", sedan: "₹5,500", ertiga: "₹7,500", crysta: "₹9,500" },
   { to: "Agra", km: "390 km", time: "6.5 hrs", sedan: "₹5,800", ertiga: "₹8,500", crysta: "₹12,000" },
   { to: "Ahmedabad", km: "360 km", time: "6 hrs", sedan: "₹5,200", ertiga: "₹7,800", crysta: "₹11,500" },
   { to: "Jaisalmer", km: "530 km", time: "9 hrs", sedan: "₹7,500", ertiga: "₹10,500", crysta: "₹14,500" },
