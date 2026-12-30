@@ -1,0 +1,161 @@
+---
+import BlogArticleLayout from "@/components/Blog/BlogArticleLayout.astro";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+
+const waDayTrip = createWhatsAppBookingUrl({
+  pickup: "Jaipur Hotel / Airport",
+  destination: "Ajmer Sharif & Pushkar (Same-Day Return)",
+  tripType: "Round Trip Day Tour",
+  customMessage: "Hello! I want to book the Same-Day Jaipur to Ajmer Sharif & Pushkar cab tour. Please share vehicle options and fixed fares."
+});
+
+const faqs = [
+  {
+    question: "Is a same-day trip from Jaipur to Ajmer and Pushkar realistic?",
+    answer: "Yes — it is Rajasthan's most popular intercity day trip! The 6-lane NH 48 expressway covers 135 km in just 2 hours 15–30 minutes each way, giving you 6+ comfortable hours in Ajmer Sharif Dargah, Pushkar Lake, Brahma Temple, and Savitri Ropeway."
+  },
+  {
+    question: "What is the taxi fare for a same-day Jaipur → Ajmer → Pushkar → Jaipur round trip?",
+    answer: "Fixed same-day round-trip cab fares start at ₹3,400 for an AC Sedan (Dzire/Etios), ₹4,800 for a 6-seater Maruti Ertiga, ₹6,800 for a Toyota Innova Crysta, and ₹12,000 for a Tempo Traveller. FASTag highway tolls (~₹390–₹440 round-trip) and parking are extra at actuals."
+  },
+  {
+    question: "Can we add Kishangarh Marble Dumping Yard on the way?",
+    answer: "Absolutely! Kishangarh Dumping Yard (known as the 'Snow of Rajasthan') sits just minutes off NH 48 before Ajmer. Adding a 30–45 minute photo stop requires only a small wait fee."
+  },
+  {
+    question: "Can we stay back in Ajmer or Pushkar instead of returning to Jaipur?",
+    answer: "Yes — choose a one-way drop instead! Jaipur to Ajmer one-way Sedan is ₹1,999, and Jaipur to Pushkar one-way Sedan is ₹2,200 (₹2,400 from JAI Airport)."
+  }
+];
+---
+
+<BlogArticleLayout
+  pageTitle="Jaipur to Ajmer & Pushkar Same-Day Trip 2026 — Itinerary, Timings & Taxi Fare"
+  pageDescription="Plan the perfect same-day Jaipur to Ajmer Sharif & Pushkar road trip via NH 48. Hour-by-hour itinerary, temple & Dargah etiquette, Kishangarh Dumping Yard stop & 2026 round-trip cab fares."
+  canonicalPath="/blog/jaipur-to-ajmer-pushkar-same-day-trip-guide/"
+  category="Pilgrimage & Tourism"
+  publishDate="2026-12-26"
+  formattedDate="December 26, 2026"
+  readTime="7 min read"
+  headline="Jaipur to Ajmer & Pushkar Same-Day Trip 2026 — Best Itinerary, Timings & Taxi Fare"
+  lead="Blessed with a smooth 6-lane NH 48 expressway, Ajmer Sharif Dargah and sacred Pushkar Lake sit just over two hours from Jaipur. Here is the exact schedule, dress etiquette, highway stops, and direct-operator taxi fares for a seamless same-day spiritual journey."
+  breadcrumbLabel="Jaipur to Ajmer & Pushkar Day Trip"
+  sidebarPill="NH 48 Spiritual Express"
+  sidebarCtaTitle="Book Jaipur → Ajmer & Pushkar"
+  sidebarCtaDesc="Round-trip same-day AC cab: Sedan ₹3,400, Ertiga ₹4,800, Innova Crysta ₹6,800. Zero advance deposit."
+  sidebarWaUrl={waDayTrip}
+  faqs={faqs}
+>
+  <div class="toc-box">
+    <h2 class="toc-title">Day Trip Blueprint</h2>
+    <ol class="toc-list">
+      <li><a href="#schedule">1. Ideal Hour-by-Hour Same-Day Schedule</a></li>
+      <li><a href="#fares">2. 2026 Round-Trip &amp; One-Way Cab Fares</a></li>
+      <li><a href="#etiquette">3. Ziyarat &amp; Darshan Etiquette (Ajmer Dargah &amp; Pushkar Ghats)</a></li>
+      <li><a href="#kishangarh-stop">4. Bonus Stop: Kishangarh Marble Dumping Yard</a></li>
+      <li><a href="#faqs">5. Frequently Asked Questions (FAQs)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="schedule">1. Ideal Hour-by-Hour Schedule (Jaipur ↔ Ajmer ↔ Pushkar)</h2>
+  <div class="timeline-list">
+    <div class="timeline-row">
+      <div class="timeline-time">07:00 AM</div>
+      <div class="timeline-desc"><strong>Depart Jaipur Hotel / Station</strong> — Exit smoothly via 200 Ft Bypass onto the 6-lane NH 48 expressway before city rush peaks.</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">08:00 AM</div>
+      <div class="timeline-desc"><strong>Breakfast Halt (Dudu / Bagru)</strong> — Stop at Highway King, Old Rao, or Midway Kanha for hot stuffed parathas, chai, and spotless washrooms.</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">09:30 AM</div>
+      <div class="timeline-desc"><strong>Kishangarh Dumping Yard (Optional, 30–40 mins)</strong> — Quick sunrise-bright photos at the surreal white marble slurry dunes right off NH 48.</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">10:30 AM</div>
+      <div class="timeline-desc"><strong>Ajmer Sharif Dargah Ziyarat</strong> — Chauffeur drops you at the nearest permitted gate (Nizam Gate / Delhi Gate approach) and waits while you offer prayers and explore Adhai Din Ka Jhopra nearby.</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">01:00 PM</div>
+      <div class="timeline-desc"><strong>Drive Nag Pahar Pass to Pushkar (15 km)</strong> — Scenic Aravalli hill drive (~35 mins), followed by vegetarian Rajasthani lunch in Pushkar.</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">02:30 PM</div>
+      <div class="timeline-desc"><strong>Jagatpita Brahma Temple &amp; 52 Sacred Ghats</strong> — Darshan at one of the world's very few Brahma temples, then a peaceful walk along Pushkar Lake ghats and colorful rose-scented bazaars.</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">04:30 PM</div>
+      <div class="timeline-desc"><strong>Savitri Temple Ropeway Sunset</strong> — Catch panoramic views over Pushkar valley, desert dunes, and Nag Pahar hills.</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-time">05:45 PM</div>
+      <div class="timeline-desc"><strong>Return Drive to Jaipur via NH 48</strong> — Drop directly back at your Jaipur hotel, home, or JAI Airport around <strong>8:15 – 8:30 PM</strong>.</div>
+    </div>
+  </div>
+
+  <h2 id="fares">2. 2026 Cab Fares: Same-Day Return vs One-Way Drop</h2>
+  <div class="table-wrap">
+    <table class="blog-table">
+      <thead>
+        <tr>
+          <th>Vehicle Class</th>
+          <th>Same-Day Return (Jaipur–Ajmer–Pushkar–Jaipur)</th>
+          <th>One-Way Jaipur → Ajmer</th>
+          <th>One-Way Jaipur → Pushkar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dzire / Etios Sedan</strong></td>
+          <td class="price-val">₹3,400</td>
+          <td>₹1,999</td>
+          <td>₹2,200</td>
+        </tr>
+        <tr>
+          <td><strong>Maruti Ertiga (6-Str)</strong></td>
+          <td class="price-val">₹4,800</td>
+          <td>₹3,000</td>
+          <td>₹3,200</td>
+        </tr>
+        <tr>
+          <td><strong>Toyota Innova Crysta</strong></td>
+          <td class="price-val">₹6,800</td>
+          <td>₹4,500</td>
+          <td>₹4,800</td>
+        </tr>
+        <tr>
+          <td><strong>Tempo Traveller (13–17)</strong></td>
+          <td class="price-val">₹12,000</td>
+          <td>₹10,500</td>
+          <td>₹11,500</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cta-inline">
+    <div>
+      <h3>Travel With Ajmer's Own Local Chauffeur Fleet</h3>
+      <p>Since 2008, we know every Dargah parking lane, Brahma Temple timing, and NH 48 shortcut. Check <a href="/ajmer-to-jaipur-taxi/">Ajmer ↔ Jaipur Route Details</a>.</p>
+    </div>
+    <a href={waDayTrip} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Book Day Trip &rarr;</a>
+  </div>
+
+  <h2 id="etiquette">3. Ziyarat &amp; Darshan Etiquette</h2>
+  <div class="info-card info-card--gold">
+    <h4>🙏 Respectful Visit Reminders</h4>
+    <ul>
+      <li>• <strong>At Ajmer Sharif Dargah:</strong> Dress modestly, cover your head inside the shrine courtyard (scarves/caps are easily available outside), remove footwear at authorized stands, and keep valuables tucked safely in busy hours.</li>
+      <li>• <strong>At Pushkar Lake &amp; Brahma Temple:</strong> Remove footwear before stepping onto the sacred ghat marble; photography of pilgrims bathing is strictly discouraged. Pushkar town is strictly vegetarian and alcohol-free.</li>
+      <li>• <strong>Avoid unsolicited donation pressure:</strong> Politely confirm any puja or chadar offering amount beforehand — our Ajmer-based chauffeurs are glad to guide you honestly.</li>
+    </ul>
+  </div>
+
+  <h2 id="kishangarh-stop">4. Why Add Kishangarh Dumping Yard on Your Return or Way In?</h2>
+  <p>
+    Often called the <em>"Switzerland of Rajasthan"</em>, the bright snow-white marble slurry mound in Kishangarh sits just a short detour from NH 48. Mid-morning and late afternoon create dramatic white-dune portraits without needing a full drive out to Jaisalmer. Ask your driver during booking if you'd like to include a 30-minute halt (bring sunglasses — the white glare is bright!).
+  </p>
+  <p>
+    Also read our detailed <a href="/blog/jaipur-to-ajmer-taxi-guide-highway-nh48/">NH 48 Tolls &amp; Highway Guide</a> and explore our full <a href="/jaipur-tour-packages/">Jaipur Tour Packages</a> page for 3-day Jaipur–Ajmer–Pushkar stays.
+  </p>
+</BlogArticleLayout>

@@ -1,0 +1,229 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header/Header.astro";
+import Footer from "@/components/Footer/Footer.astro";
+import FAQ from "@/components/FAQ/FAQ.astro";
+import WhatsAppBubble from "@/components/WhatsApp/WhatsAppBubble.astro";
+import MobileBottomBar from "@/components/MobileBottomBar/MobileBottomBar.astro";
+import { business } from "@/data/business";
+import { jaipurAirportFares, jaipurPagesList, jaipurBlogsList } from "@/data/jaipur";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from "@/utils/seo";
+import "@/styles/jaipur-pages.css";
+
+const pageTitle = "Jaipur Airport (JAI) Taxi 2026 | Fixed Pickup & Drop to City, Ajmer & Pushkar";
+const pageDescription = "Book 24/7 Jaipur International Airport (JAI) taxi for Terminal 1 & 2 arrivals. Fixed fares to C-Scheme, MI Road, Amer resorts (from ₹550), Ajmer (₹1,999), Pushkar (₹2,400), Ranthambore & Delhi.";
+
+const waPickup = createWhatsAppBookingUrl({
+  pickup: "Jaipur International Airport (JAI)",
+  tripType: "Airport Transfer",
+  customMessage: "Hello! I need a pickup from Jaipur International Airport (JAI). Flight details and destination:"
+});
+const waToAjmer = createWhatsAppBookingUrl({
+  pickup: "Jaipur Airport (JAI)",
+  destination: "Ajmer / Dargah Sharif",
+  vehicle: "AC Sedan / Ertiga / Crysta",
+  tripType: "Airport to Ajmer Transfer"
+});
+const waToPushkar = createWhatsAppBookingUrl({
+  pickup: "Jaipur Airport (JAI)",
+  destination: "Pushkar",
+  tripType: "Airport to Pushkar Transfer"
+});
+
+const faqs = [
+  {
+    question: "What is the taxi fare from Jaipur Airport (JAI) to Ajmer?",
+    answer: "Our fixed one-way transfer from Jaipur International Airport (Terminal 2) to Ajmer city or Dargah Sharif is ₹1,999 for a Sedan (Dzire/Etios), ₹3,000 for an Ertiga, and ₹4,500 for an Innova Crysta. Highway FASTag tolls (~₹195–₹220) and airport parking are extra at actual receipts.",
+    category: "Pricing" as const
+  },
+  {
+    question: "How do I find my chauffeur at Jaipur Airport Terminal 2 Arrivals?",
+    answer: "We share your driver's name, live mobile number, and yellow-plate cab number before your flight lands. Our chauffeur tracks your flight status, waits outside the Terminal 2 Arrivals exit lane, and helps with your luggage directly.",
+    category: "Booking" as const
+  },
+  {
+    question: "Do you offer late-night and early-morning pickups from Jaipur Airport?",
+    answer: "Yes, our dispatch operates 24/7 including 2:00 AM–5:00 AM flight arrivals and departures, with zero surge pricing and verified highway drivers ideal for families and solo travelers.",
+    category: "General" as const
+  },
+  {
+    question: "Can we stop at Patrika Gate or Kishangarh Dumping Yard on the way?",
+    answer: "Yes! Patrika Gate is only 10 minutes from JAI Airport and makes a great quick stop. Travelers heading to Ajmer or Pushkar can also add a 30–45 minute photo stop at Kishangarh Marble Dumping Yard for a nominal wait charge.",
+    category: "Routes" as const
+  },
+  {
+    question: "How much is a cab from Jaipur Airport to Amer Road luxury resorts?",
+    answer: "A direct AC Sedan transfer from Jaipur Airport to Kukas / Amer Road resorts (Fairmont, Leela Palace, Taj Amer, Shiv Vilas) is ₹1,300, Ertiga is ₹1,850, and Innova Crysta is ₹2,600.",
+    category: "Pricing" as const
+  }
+];
+
+const serviceSchema = generateServiceSchema({
+  name: "Jaipur International Airport (JAI) Taxi Service",
+  description: pageDescription,
+  url: `${business.website}/jaipur-airport-taxi/`,
+  price: "550",
+  priceCurrency: "INR"
+});
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: "Home", url: `${business.website}/` },
+  { name: "Airport Transfer", url: `${business.website}/airport-transfer/` },
+  { name: "Jaipur Airport Taxi", url: `${business.website}/jaipur-airport-taxi/` }
+]);
+const faqSchema = generateFAQSchema(faqs);
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/jaipur-airport-taxi/"
+  schemaMarkup={[serviceSchema, faqSchema, breadcrumbSchema]}
+>
+  <Header />
+  <main id="main-content">
+    <section class="jp-hero">
+      <div class="container text-center">
+        <span class="jp-pill">JAI Sanganer Terminal 1 &amp; 2 • Flight Tracked 24/7</span>
+        <h1 class="jp-title">Jaipur Airport (JAI) Taxi &amp; Transfer Service</h1>
+        <p class="jp-subtitle">
+          Skip surge pricing and long prepaid queues. Guaranteed chauffeur-driven AC pickups from Jaipur International Airport to any city hotel, Ajmer Sharif, Pushkar, Ranthambore, Agra, or Delhi.
+        </p>
+        <div class="jp-fare-pills">
+          <div class="jp-fare-chip">Jaipur City: <strong>from ₹550</strong></div>
+          <div class="jp-fare-chip">JAI → Ajmer: <strong>₹1,999</strong></div>
+          <div class="jp-fare-chip">JAI → Pushkar: <strong>₹2,400</strong></div>
+          <div class="jp-fare-chip">JAI → Ranthambore: <strong>₹3,200</strong></div>
+        </div>
+        <div class="jp-cta-row">
+          <a href={waPickup} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Book Airport Pickup on WhatsApp</a>
+          <a href={`tel:${business.phone}`} class="btn btn--outline-light">Call {business.phoneFormatted}</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jp-breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li><a href="/airport-transfer/">Airport Transfer</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li aria-current="page">Jaipur Airport Taxi</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="jp-section">
+      <div class="container">
+        <div class="jp-grid">
+          <div>
+            <h2 class="jp-heading">2026 Fixed Fare Chart — Jaipur Airport (JAI) Transfers</h2>
+            <p class="jp-lead">
+              Jaipur International Airport sits in Sanganer (~12 km south of MI Road). Because it serves domestic and international flights from Dubai, Sharjah, Mumbai, Bengaluru, Kolkata, and Hyderabad, it is also the primary air gateway for pilgrims visiting Ajmer Sharif Dargah and Pushkar.
+            </p>
+
+            <div class="jp-table-wrap">
+              <table class="jp-table">
+                <thead>
+                  <tr>
+                    <th>Pickup / Drop Location</th>
+                    <th>Distance / Time</th>
+                    <th>Sedan</th>
+                    <th>Ertiga</th>
+                    <th>Innova Crysta</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {jaipurAirportFares.map((f) => (
+                    <tr>
+                      <td>
+                        <strong>{f.destination}</strong><br />
+                        <span class={`jp-zone-badge ${f.zone === "Pilgrimage" ? "jp-zone-badge--pilgrimage" : f.zone === "Outstation" ? "jp-zone-badge--outstation" : ""}`}>
+                          {f.zone}
+                        </span>
+                        {f.note && <span style="font-size: 0.76rem; color: var(--color-text-muted); margin-left: 6px;">{f.note}</span>}
+                      </td>
+                      <td>{f.distance}<br /><span style="font-size: 0.78rem; color: var(--color-text-muted);">{f.time}</span></td>
+                      <td><strong>₹{f.sedan.toLocaleString("en-IN")}</strong></td>
+                      <td>₹{f.ertiga.toLocaleString("en-IN")}</td>
+                      <td>₹{f.crysta.toLocaleString("en-IN")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="jp-cards-3">
+              <article class="jp-card">
+                <span class="jp-badge jp-badge--gold">Step 1</span>
+                <h3>Share Flight Number</h3>
+                <p>Send your airline, landing time, terminal (T1/T2), passenger count, and luggage count via WhatsApp or call.</p>
+              </article>
+              <article class="jp-card">
+                <span class="jp-badge jp-badge--gold">Step 2</span>
+                <h3>Live Flight Tracking</h3>
+                <p>If your flight is delayed or lands early, our dispatcher automatically adjusts your chauffeur's arrival time at zero extra fee.</p>
+              </article>
+              <article class="jp-card">
+                <span class="jp-badge jp-badge--gold">Step 3</span>
+                <h3>Meet &amp; Ride Direct</h3>
+                <p>Step straight into a pre-cooled AC cab outside Arrivals and pay via cash or UPI only after reaching your destination.</p>
+              </article>
+            </div>
+
+            <div class="jp-callout">
+              <h3>Terminal &amp; Luggage Guide at JAI Airport</h3>
+              <ul>
+                <li><strong>Terminal 2 (T2):</strong> Handles almost all domestic and international commercial flights (IndiGo, Air India, Air India Express, SpiceJet, Akasa Air).</li>
+                <li><strong>Terminal 1 (T1):</strong> Primarily used for seasonal/international &amp; Hajj operations — please confirm on your boarding pass.</li>
+                <li><strong>Large Luggage / Families:</strong> For 4+ passengers with big check-in bags, choose <strong>Ertiga</strong> or <strong>Innova Crysta</strong> so suitcases fit comfortably inside without roof-rack delays.</li>
+                <li><strong>Airport to Ajmer Bypass Route:</strong> Direct exit via Tonk Road / 200 Ft Bypass onto the 6-lane NH 48 expressway reaches Ajmer in ~2 hrs 15 mins.</li>
+              </ul>
+            </div>
+
+            <h2 class="jp-subheading">Explore Connected Jaipur Pages</h2>
+            <div class="jp-hub-strip">
+              {jaipurPagesList.filter((p) => p.href !== "/jaipur-airport-taxi/").map((p) => (
+                <a href={p.href} class="jp-hub-link">
+                  <strong>{p.title} &rarr;</strong>
+                  <span>{p.desc}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <aside class="jp-sidebar">
+            <div class="jp-side-box jp-side-box--cta">
+              <h3 class="jp-side-title">Instant JAI Transfer</h3>
+              <div class="jp-side-kv"><span>Airport Code</span><strong>JAI (Sanganer)</strong></div>
+              <div class="jp-side-kv"><span>Waiting Grace</span><strong>45 Mins Free</strong></div>
+              <div class="jp-side-kv"><span>Flight Delays</span><strong>Tracked Free</strong></div>
+              <div class="jp-side-kv"><span>JAI → Ajmer</span><strong>₹1,999 (Sedan)</strong></div>
+              <div class="jp-side-kv"><span>JAI → Pushkar</span><strong>₹2,400 (Sedan)</strong></div>
+              <div class="jp-side-actions">
+                <a href={waToAjmer} target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--sm jp-full">Book JAI → Ajmer</a>
+                <a href={waToPushkar} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm jp-full">Book JAI → Pushkar</a>
+                <a href={`tel:${business.phone}`} class="btn btn--outline-primary btn--sm jp-full">Call {business.phoneFormatted}</a>
+              </div>
+            </div>
+
+            <div class="jp-side-box">
+              <h3 class="jp-side-title">Helpful Jaipur Guides</h3>
+              <ul class="jp-side-links">
+                {jaipurBlogsList.map((b) => (
+                  <li><a href={b.href}>{b.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqs} title="Jaipur Airport Taxi FAQs" subtitle="Everything About JAI Pickups & Drops" />
+  </main>
+  <Footer />
+  <WhatsAppBubble />
+  <MobileBottomBar />
+</Layout>

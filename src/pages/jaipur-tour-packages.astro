@@ -1,0 +1,195 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header/Header.astro";
+import Footer from "@/components/Footer/Footer.astro";
+import FAQ from "@/components/FAQ/FAQ.astro";
+import WhatsAppBubble from "@/components/WhatsApp/WhatsAppBubble.astro";
+import MobileBottomBar from "@/components/MobileBottomBar/MobileBottomBar.astro";
+import { business } from "@/data/business";
+import { jaipurTourPackages, jaipurBlogsList, jaipurPagesList } from "@/data/jaipur";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from "@/utils/seo";
+import "@/styles/jaipur-pages.css";
+
+const pageTitle = "Jaipur Tour Packages 2026 | Pink City, Ranthambore, Ajmer & Golden Triangle Cabs";
+const pageDescription = "Book customizable Jaipur tour packages by private AC cab. 1-day Pink City, 2-day Royal Forts, Jaipur–Ajmer–Pushkar, Khatu Shyam Ji, Ranthambore safari & 4–5 day Golden Triangle tours. Dzire, Ertiga, Crysta & Tempo Traveller.";
+
+const waCustom = createWhatsAppBookingUrl({
+  pickup: "Jaipur / Delhi / Ajmer",
+  tripType: "Custom Jaipur Tour Package",
+  customMessage: "Hello! I want a customized Jaipur / Golden Triangle tour cab quote. Please share itinerary options."
+});
+
+const faqs = [
+  {
+    question: "Can I start my Jaipur tour package from Delhi, Agra, or Ajmer?",
+    answer: "Yes! Our All-India Tourist Permit fleet offers seamless pickups and drops from Delhi IGI Airport, Agra, Ajmer, Pushkar, Kishangarh Airport, and Jaipur International Airport (JAI).",
+    category: "Routes" as const
+  },
+  {
+    question: "Are hotel rooms included in these Jaipur tour package prices?",
+    answer: "Prices shown on this page are private chauffeur-driven cab package rates (fuel, AC vehicle, and driver included). We keep hotel bookings flexible so you can choose budget, boutique haveli, or 5-star heritage stays directly — and we are happy to suggest great areas like Bani Park, C-Scheme, or Amer Road.",
+    category: "Pricing" as const
+  },
+  {
+    question: "Which is the best tour if I only have 1 day from Jaipur to visit Ajmer & Pushkar?",
+    answer: "Our Same-Day Jaipur → Ajmer Sharif & Pushkar Trip (starts at ₹3,400 Sedan) departs around 7:00 AM via NH 48, covers Dargah Sharif, Brahma Temple, Pushkar Lake, and Savitri Ropeway, and returns to Jaipur by 8:30 PM.",
+    category: "Routes" as const
+  },
+  {
+    question: "Do you provide Tempo Traveller or Force Urbania for group Jaipur tours?",
+    answer: "Yes, we operate 13-seater and 17-seater Force Urbania luxury vans and pushback Tempo Travellers for family weddings, corporate offsites, and pilgrim groups.",
+    category: "Vehicles" as const
+  }
+];
+
+const serviceSchema = generateServiceSchema({
+  name: "Jaipur Tour Packages by Private Cab",
+  description: pageDescription,
+  url: `${business.website}/jaipur-tour-packages/`,
+  price: "2200",
+  priceCurrency: "INR"
+});
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: "Home", url: `${business.website}/` },
+  { name: "Tour Packages", url: `${business.website}/tours/` },
+  { name: "Jaipur Tour Packages", url: `${business.website}/jaipur-tour-packages/` }
+]);
+const faqSchema = generateFAQSchema(faqs);
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/jaipur-tour-packages/"
+  schemaMarkup={[serviceSchema, faqSchema, breadcrumbSchema]}
+>
+  <Header />
+  <main id="main-content">
+    <section class="jp-hero">
+      <div class="container text-center">
+        <span class="jp-pill">Private Chauffeur Tours • Customizable Itineraries</span>
+        <h1 class="jp-title">Jaipur Tour Packages &amp; Golden Triangle Circuits</h1>
+        <p class="jp-subtitle">
+          Handcrafted road-trip itineraries covering Jaipur's UNESCO forts, spiritual Ajmer–Pushkar &amp; Khatu Shyam Ji circuits, Ranthambore safaris, and classic Golden Triangle tours.
+        </p>
+        <div class="jp-cta-row">
+          <a href={waCustom} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Plan Custom Jaipur Itinerary</a>
+          <a href="/jaipur-sightseeing-taxi/" class="btn btn--outline-light">Local Sightseeing Rates</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jp-breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li><a href="/tours/">Tours</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li aria-current="page">Jaipur Tour Packages</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="jp-section jp-section--cream">
+      <div class="container">
+        <div class="jp-filter-bar" role="tablist" aria-label="Filter Jaipur tour packages">
+          <button type="button" class="jp-filter-btn is-active" data-pkg-filter="all">All Packages ({jaipurTourPackages.length})</button>
+          <button type="button" class="jp-filter-btn" data-pkg-filter="day">Day Tours</button>
+          <button type="button" class="jp-filter-btn" data-pkg-filter="weekend">Weekend Circuits</button>
+          <button type="button" class="jp-filter-btn" data-pkg-filter="golden-triangle">Golden Triangle</button>
+          <button type="button" class="jp-filter-btn" data-pkg-filter="pilgrimage">Pilgrimage</button>
+        </div>
+
+        <div class="jp-cards-2" id="jp-packages-grid">
+          {jaipurTourPackages.map((pkg) => {
+            const waUrl = createWhatsAppBookingUrl({
+              pickup: "Jaipur",
+              tripType: pkg.title,
+              customMessage: pkg.waMessage
+            });
+            return (
+              <article class={`jp-card ${pkg.badge ? "jp-card--featured" : ""}`} data-pkg-cat={pkg.category}>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+                  <span class="jp-badge">{pkg.categoryLabel}</span>
+                  {pkg.badge && <span class="jp-badge jp-badge--gold">{pkg.badge}</span>}
+                </div>
+                <h3>{pkg.title}</h3>
+                <p style="font-weight:700; color:var(--color-primary); font-size:0.84rem; margin-bottom:6px;">🗓️ {pkg.duration}</p>
+                <p>{pkg.description}</p>
+                <p style="font-size:0.82rem; background:var(--color-cream); border:1px solid var(--color-border); padding:8px 10px; border-radius:8px; color:var(--color-text);">
+                  <strong>Route:</strong> {pkg.route}
+                </p>
+                <div class="jp-mini-rates">
+                  <div><span>Sedan:</span><strong>{pkg.sedanFare}</strong></div>
+                  <div><span>Ertiga:</span><strong>{pkg.suvFare}</strong></div>
+                  <div><span>Crysta:</span><strong>{pkg.crystaFare}</strong></div>
+                  {pkg.tempoFare && <div><span>Tempo:</span><strong>{pkg.tempoFare}</strong></div>}
+                </div>
+                <ul class="jp-list">
+                  {pkg.highlights.map((h) => <li>✓ {h}</li>)}
+                </ul>
+                <a href={waUrl} target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--sm jp-full">
+                  Get Instant Quote on WhatsApp &rarr;
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="jp-section">
+      <div class="container">
+        <div class="jp-grid">
+          <div>
+            <h2 class="jp-heading">Read Our Complete Jaipur Travel Blogs</h2>
+            <p class="jp-lead">Plan smarter with insider route guides, monument timings, food trails, and season-by-season advice from our highway chauffeurs.</p>
+            <div class="jp-hub-strip">
+              {jaipurBlogsList.map((b) => (
+                <a href={b.href} class="jp-hub-link">
+                  <strong>{b.title} &rarr;</strong>
+                  <span>Read 2026 travel &amp; cab guide</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <aside class="jp-sidebar">
+            <div class="jp-side-box">
+              <h3 class="jp-side-title">Jaipur Service Pages</h3>
+              <ul class="jp-side-links">
+                {jaipurPagesList.map((p) => (
+                  <li><a href={p.href}>{p.title} &rarr;</a></li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqs} title="Jaipur Tour Package FAQs" subtitle="Planning Your Pink City Road Trip" />
+  </main>
+  <Footer />
+  <WhatsAppBubble />
+  <MobileBottomBar />
+
+  <script is:inline>
+    (function () {
+      const btns = document.querySelectorAll('[data-pkg-filter]');
+      const cards = document.querySelectorAll('[data-pkg-cat]');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-pkg-filter');
+          btns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-pkg-cat');
+            card.style.display = (target === 'all' || cat === target) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</Layout>

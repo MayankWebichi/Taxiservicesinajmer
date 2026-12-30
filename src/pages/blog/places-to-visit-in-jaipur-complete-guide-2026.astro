@@ -1,0 +1,136 @@
+---
+import BlogArticleLayout from "@/components/Blog/BlogArticleLayout.astro";
+import { jaipurAttractions } from "@/data/jaipur";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+
+const waSightseeing = createWhatsAppBookingUrl({
+  pickup: "Jaipur Hotel / Airport",
+  tripType: "Full-Day Jaipur Sightseeing (₹2,200 Sedan)",
+  customMessage: "Hello! I read your Top 15 Places to Visit in Jaipur guide and want to book a sightseeing cab. Please share availability."
+});
+
+const faqs = [
+  {
+    question: "How many days are needed to see all top places in Jaipur?",
+    answer: "To cover the top 8 highlights (Amer Fort, Jal Mahal, Hawa Mahal, City Palace, Jantar Mantar, Albert Hall, Birla Mandir, and Patrika Gate), 1 full day by private cab works well. For a relaxed pace including Jaigarh, Nahargarh sunset, bazaars, and Chokhi Dhani, plan 2 full days."
+  },
+  {
+    question: "Is there a composite entry ticket for Jaipur monuments?",
+    answer: "Yes. Rajasthan Tourism offers a 2-day composite ticket covering Amer Fort, Hawa Mahal, Jantar Mantar, Nahargarh Fort, Albert Hall Museum, Sisodia Rani Garden, Vidyadhar Garden, and Isarlat — saving time and money compared to buying individual tickets at each gate."
+  },
+  {
+    question: "Which Jaipur fort is best for sunset views?",
+    answer: "Nahargarh Fort on the Aravalli ridge is hands down the best sunset viewpoint in Jaipur, offering sweeping views of the glowing Pink City and Man Sagar Lake. Pre-book your cab to wait for the return drive after dark."
+  },
+  {
+    question: "Can seniors and kids comfortably visit Amer Fort and City Palace?",
+    answer: "Yes. At Amer Fort, ask your chauffeur to drive up the rear road to Suraj Pol upper parking to avoid the steep climb. City Palace and Jantar Mantar are mostly flat with wide courtyards and plenty of shaded benches."
+  }
+];
+---
+
+<BlogArticleLayout
+  pageTitle="Best Places to Visit in Jaipur 2026 — Top 15 Forts, Palaces, Timings & Cab Guide"
+  pageDescription="Complete 2026 guide to the 15 best places to visit in Jaipur. Updated monument timings, entry fees, ideal photo hours, composite ticket tips & smart chauffeur drop advice."
+  canonicalPath="/blog/places-to-visit-in-jaipur-complete-guide-2026/"
+  category="Jaipur Guide"
+  publishDate="2026-12-20"
+  formattedDate="December 20, 2026"
+  readTime="10 min read"
+  headline="Best Places to Visit in Jaipur 2026 — Top 15 Forts, Palaces, Timings & Taxi Guide"
+  lead="From hilltop Rajput citadels and mirror-inlaid palaces to serene stepwells and glittering pink bazaars, Jaipur rewards travelers who plan their monument order smartly. Here are the 15 best places to visit in the Pink City with real timings, entry fees, and insider chauffeur tips."
+  breadcrumbLabel="Best Places to Visit in Jaipur 2026"
+  sidebarCtaTitle="Book Jaipur Sightseeing Cab"
+  sidebarCtaDesc="Full-day 8 hr / 80 km AC cab at ₹2,200 (Sedan), ₹3,200 (Ertiga), ₹4,500 (Innova Crysta). Doorstep hotel & JAI Airport pickup."
+  sidebarWaUrl={waSightseeing}
+  faqs={faqs}
+>
+  <div class="toc-box">
+    <h2 class="toc-title">Inside This Jaipur Guide</h2>
+    <ol class="toc-list">
+      <li><a href="#top-15-places">1. Top 15 Places to Visit in Jaipur (Forts, Palaces &amp; Temples)</a></li>
+      <li><a href="#quick-table">2. Quick Reference Table: Timings, Entry Fees &amp; Duration</a></li>
+      <li><a href="#composite-ticket">3. Composite Ticket &amp; Crowd-Beating Tips</a></li>
+      <li><a href="#grouping-by-zone">4. How to Group Monuments by Zone (Save 2 Hours in Traffic)</a></li>
+      <li><a href="#faqs">5. Frequently Asked Questions (FAQs)</a></li>
+    </ol>
+  </div>
+
+  <p>
+    Founded in 1727 by Maharaja Sawai Jai Singh II, Jaipur is India's first planned city and a UNESCO World Heritage gem. Many first-time visitors try to criss-cross randomly between Tonk Road, Amer Hills, and the congested Old City — losing hours to traffic. By knowing each monument's <strong>opening hours, ideal light window, and smartest cab drop-off gate</strong>, you can see twice as much without feeling rushed.
+  </p>
+
+  <h2 id="top-15-places">1. Top 15 Places to Visit in Jaipur</h2>
+  <div class="spot-grid">
+    {jaipurAttractions.map((spot, idx) => (
+      <div class="spot-card">
+        <div class="spot-card-head">
+          <h3>{idx + 1}. {spot.name}</h3>
+          <span class="spot-badge">{spot.category}</span>
+        </div>
+        <p>{spot.description}</p>
+        <p style="font-size:0.84rem; color:var(--color-primary);"><strong>Chauffeur Tip:</strong> {spot.taxiTip}</p>
+        <div class="spot-meta">
+          <span>📍 {spot.area}</span>
+          <span>🕒 {spot.timing}</span>
+          <span>🎟️ {spot.entryFee}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="cta-inline">
+    <div>
+      <h3>Want to Cover 8+ Monuments in One Stress-Free Day?</h3>
+      <p>Book our private AC <a href="/jaipur-sightseeing-taxi/">Jaipur Sightseeing Taxi</a> from ₹2,200 (8 hrs / 80 km) with doorstep pickup.</p>
+    </div>
+    <a href={waSightseeing} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Book Sightseeing Cab &rarr;</a>
+  </div>
+
+  <h2 id="quick-table">2. Quick Reference: Best Time of Day &amp; Duration</h2>
+  <div class="table-wrap">
+    <table class="blog-table">
+      <thead>
+        <tr>
+          <th>Attraction</th>
+          <th>Zone</th>
+          <th>Ideal Visit Window</th>
+          <th>Time Needed</th>
+          <th>Entry Fee (Indian)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {jaipurAttractions.slice(0, 10).map((s) => (
+          <tr>
+            <td><strong>{s.name}</strong></td>
+            <td>{s.area}</td>
+            <td>{s.bestTime}</td>
+            <td>{s.duration}</td>
+            <td class="price-val">{s.entryFee.split('/')[0].trim()}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="composite-ticket">3. Composite Ticket &amp; Crowd-Beating Tips</h2>
+  <div class="info-card info-card--gold">
+    <h4>🎟️ Money &amp; Time-Saving Monument Tips (2026)</h4>
+    <ul>
+      <li>• <strong>Buy the Composite Ticket at your first monument:</strong> It covers Amer Fort, Hawa Mahal, Jantar Mantar, Nahargarh Fort, Albert Hall, Sisodia Rani Garden, Vidyadhar Garden, and Isarlat across 2 consecutive days (usually ₹300 Indian / ₹1,000 Foreigner; City Palace &amp; Jaigarh are ticketed separately).</li>
+      <li>• <strong>Start at Amer Fort at 8:00 AM sharp:</strong> Light on Ganesh Pol and Sheesh Mahal is crisp, temperatures are cool, and you beat tour buses arriving around 10:00 AM.</li>
+      <li>• <strong>Skip midday uphill walks:</strong> Between May and September, save outdoor forts for 8–10:30 AM and 4:30–6:30 PM, and explore indoor City Palace and Albert Hall museums around noon.</li>
+      <li>• <strong>Carry a light scarf &amp; water:</strong> Useful at Govind Dev Ji, Birla Mandir, and Galtaji Temple, and while walking across sunny sandstone courtyards.</li>
+    </ul>
+  </div>
+
+  <h2 id="grouping-by-zone">4. Smart Zone Grouping to Beat Pink City Traffic</h2>
+  <ul>
+    <li><strong>Zone A — North / Amer Hills:</strong> Amer Fort, Panna Meena Ka Kund, Jaigarh Fort, Nahargarh Fort, Jal Mahal. <em>(All lie along one scenic corridor!)</em></li>
+    <li><strong>Zone B — Walled Old City:</strong> Hawa Mahal, City Palace, Govind Dev Ji Temple, Jantar Mantar, Johari Bazaar, Bapu Bazaar. <em>(Park once, explore on foot!)</em></li>
+    <li><strong>Zone C — Central &amp; South Jaipur:</strong> Albert Hall Museum, Masala Chowk, Birla Mandir, Moti Dungri Ganesh Temple, Patrika Gate (near JAI Airport), Chokhi Dhani.</li>
+  </ul>
+  <p>
+    Planning a full multi-day trip? Read our <a href="/blog/jaipur-2-day-itinerary-travel-guide-2026/">2-Day Jaipur Itinerary &amp; Cab Cost Guide</a>, explore <a href="/blog/best-food-and-markets-in-jaipur-shopping-guide/">Best Food &amp; Markets in Jaipur</a>, or extend your journey with a <a href="/blog/jaipur-to-ajmer-pushkar-same-day-trip-guide/">Jaipur to Ajmer &amp; Pushkar Same-Day Trip</a>.
+  </p>
+</BlogArticleLayout>

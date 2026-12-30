@@ -1,0 +1,522 @@
+/* Shared styles for Jaipur service, airport, tour & outstation pages */
+.jp-hero {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: #FFFFFF;
+  padding: calc(var(--header-height, 74px) + 34px) 0 38px;
+  border-bottom: 3px solid var(--color-accent);
+}
+
+.jp-pill {
+  display: inline-block;
+  background: rgba(197, 155, 39, 0.22);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  margin-bottom: 12px;
+}
+
+.jp-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.95rem, 4.2vw, 2.9rem);
+  color: #FFFFFF;
+  margin-bottom: 10px;
+  line-height: 1.18;
+}
+
+.jp-subtitle {
+  font-size: clamp(0.96rem, 2vw, 1.125rem);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 780px;
+  margin: 0 auto 20px;
+  line-height: 1.55;
+}
+
+.jp-fare-pills {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.jp-fare-chip {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  color: #F8E6B8;
+}
+
+.jp-fare-chip strong {
+  color: #FFFFFF;
+}
+
+.jp-cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jp-breadcrumb {
+  background: var(--color-cream);
+  border-bottom: 1px solid var(--color-border);
+  padding: 10px 0;
+}
+
+.jp-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+}
+
+.jp-breadcrumb a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.jp-breadcrumb a:hover {
+  color: var(--color-accent-dark);
+}
+
+.jp-section {
+  padding: 48px 0;
+  background: #FFFFFF;
+}
+
+.jp-section--cream {
+  background: var(--color-cream);
+}
+
+.jp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .jp-grid {
+    grid-template-columns: 1fr 330px;
+    gap: 44px;
+  }
+}
+
+.jp-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--color-primary);
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.jp-subheading {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  margin: 30px 0 14px;
+}
+
+.jp-lead {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.68;
+  margin-bottom: 16px;
+}
+
+.jp-cards-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 18px 0 28px;
+}
+
+@media (min-width: 640px) {
+  .jp-cards-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.jp-cards-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 18px 0 28px;
+}
+
+@media (min-width: 640px) {
+  .jp-cards-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .jp-cards-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.jp-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(34, 24, 28, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jp-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 24px rgba(34, 24, 28, 0.09);
+}
+
+.jp-card--featured {
+  border: 2px solid var(--color-accent);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%);
+  position: relative;
+}
+
+.jp-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--color-primary);
+  color: var(--color-accent-light);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+}
+
+.jp-badge--gold {
+  background: var(--color-accent);
+  color: #22181C;
+}
+
+.jp-card h3,
+.jp-card h4 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.jp-card p {
+  font-size: 0.89rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+
+.jp-price {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 4px 0 10px;
+}
+
+.jp-price small {
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.jp-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.jp-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  padding-top: 8px;
+  margin-top: auto;
+  border-top: 1px dashed var(--color-border);
+}
+
+.jp-mini-rates {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin: 10px 0 14px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  font-size: 0.8rem;
+}
+
+.jp-mini-rates div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.jp-mini-rates span {
+  color: var(--color-text-muted);
+}
+
+.jp-mini-rates strong {
+  color: var(--color-primary);
+}
+
+.jp-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin: 14px 0 24px;
+}
+
+.jp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 560px;
+  background: #FFFFFF;
+}
+
+.jp-table th {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  text-align: left;
+  padding: 11px 14px;
+  font-weight: 700;
+}
+
+.jp-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.jp-table tr:last-child td {
+  border-bottom: none;
+}
+
+.jp-table tbody tr:nth-child(even) {
+  background: var(--color-cream);
+}
+
+.jp-callout {
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin: 22px 0;
+}
+
+.jp-callout h3,
+.jp-callout h4 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.jp-callout ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.jp-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 992px) {
+  .jp-sidebar {
+    position: sticky;
+    top: 92px;
+  }
+}
+
+.jp-side-box {
+  background: var(--color-cream);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.jp-side-box--cta {
+  background: #FFFFFF;
+  border-color: var(--color-accent);
+  box-shadow: 0 6px 20px rgba(90, 12, 26, 0.08);
+}
+
+.jp-side-title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  color: var(--color-primary);
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.jp-side-kv {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.jp-side-kv span {
+  color: var(--color-text-muted);
+}
+
+.jp-side-kv strong {
+  color: var(--color-text);
+  text-align: right;
+}
+
+.jp-side-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.jp-side-links a {
+  display: block;
+  padding: 7px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.jp-side-links li:last-child a {
+  border-bottom: none;
+}
+
+.jp-side-links a:hover {
+  color: var(--color-accent-dark);
+}
+
+.jp-side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.jp-full {
+  width: 100%;
+  justify-content: center;
+}
+
+.jp-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.jp-filter-btn {
+  background: #FFFFFF;
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.jp-filter-btn:hover,
+.jp-filter-btn.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.jp-hub-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.jp-hub-link {
+  display: block;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.jp-hub-link:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.jp-hub-link strong {
+  display: block;
+  color: var(--color-primary);
+  font-size: 0.94rem;
+  margin-bottom: 3px;
+}
+
+.jp-hub-link span {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.jp-zone-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(90, 12, 26, 0.08);
+  color: var(--color-primary);
+}
+
+.jp-zone-badge--pilgrimage {
+  background: #FEF3C7;
+  color: #854D0E;
+}
+
+.jp-zone-badge--outstation {
+  background: #E0F2FE;
+  color: #075985;
+}

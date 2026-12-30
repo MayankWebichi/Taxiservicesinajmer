@@ -1,0 +1,181 @@
+---
+import BlogArticleLayout from "@/components/Blog/BlogArticleLayout.astro";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+
+const waFoodTour = createWhatsAppBookingUrl({
+  pickup: "Jaipur Hotel",
+  tripType: "Jaipur Food & Bazaar Taxi (Half/Full Day)",
+  customMessage: "Hello! I want to book a Jaipur cab for food spots, Johari/Bapu Bazaar shopping, and Chokhi Dhani dinner. Please share rates."
+});
+
+const faqs = [
+  {
+    question: "Can a cab drive directly inside Johari Bazaar and Bapu Bazaar?",
+    answer: "Parking inside the walled Pink City lanes is tightly restricted during peak afternoon and evening hours. Our experienced chauffeurs drop you smoothly at Sanganeri Gate, New Gate, or Badi Choupad and coordinate a live pickup once you finish shopping."
+  },
+  {
+    question: "Which famous Jaipur food stall runs out early?",
+    answer: "The original Lassiwala at Shop 312, MI Road often sells out its creamy earthen-kulhad lassi by 3:00–4:00 PM. Visit right after lunch for the authentic original shop."
+  },
+  {
+    question: "Where should I buy genuine Bandhani, Jaipuri quilts, and mojaris?",
+    answer: "Bapu Bazaar and Link Road are best for Jaipuri razais (quilts), block-print fabrics, and camel-leather mojaris. Johari Bazaar is renowned for Kundan, Meenakari, and silver jewelry, while Tripolia Bazaar specializes in lac bangles."
+  },
+  {
+    question: "Is Chokhi Dhani worth visiting with kids and elders?",
+    answer: "Yes! Chokhi Dhani offers traditional folk music, puppet shows, magic shows, pottery, and unlimited vegetarian Rajasthani thali seating. Pre-book a wait-and-return cab so you avoid waiting on Tonk Road after 10 PM."
+  }
+];
+---
+
+<BlogArticleLayout
+  pageTitle="Best Food & Shopping Markets in Jaipur 2026 — Kachori, Lassi, Johari & Bapu Bazaar"
+  pageDescription="Ultimate Jaipur food and shopping guide 2026: Rawat Pyaaz Kachori, Lassiwala MI Road, LMB, Masala Chowk, Chokhi Dhani, Johari Bazaar, Bapu Bazaar & smart cab parking advice."
+  canonicalPath="/blog/best-food-and-markets-in-jaipur-shopping-guide/"
+  category="Food & Shopping"
+  publishDate="2026-12-24"
+  formattedDate="December 24, 2026"
+  readTime="8 min read"
+  headline="Best Food & Shopping Markets in Jaipur 2026 — Dal Baati, Lassi, Johari & Bapu Bazaar"
+  lead="Jaipur isn't only about sandstone forts — it's one of India's richest culinary and craft capitals. From flaky morning pyaaz kachoris and earthen-cup lassi to heritage block-print textiles and lac bangles, here is where locals actually eat and shop in 2026."
+  breadcrumbLabel="Best Food & Markets in Jaipur"
+  sidebarCtaTitle="Book Shopping & Food Cab"
+  sidebarCtaDesc="Skip walled-city parking stress. Hire a 4-hour (₹1,400) or 8-hour (₹2,200) AC cab with safe bag storage in the boot."
+  sidebarWaUrl={waFoodTour}
+  faqs={faqs}
+>
+  <div class="toc-box">
+    <h2 class="toc-title">Food &amp; Bazaar Guide</h2>
+    <ol class="toc-list">
+      <li><a href="#must-eat">1. Iconic Dishes &amp; Legendary Eateries in Jaipur</a></li>
+      <li><a href="#street-food-hub">2. Masala Chowk &amp; Evening Cultural Dining</a></li>
+      <li><a href="#best-markets">3. Best Shopping Markets in Jaipur (What to Buy Where)</a></li>
+      <li><a href="#bargaining-tips">4. Smart Shopping &amp; Cab Drop-Off Tips</a></li>
+      <li><a href="#faqs">5. Frequently Asked Questions (FAQs)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="must-eat">1. Iconic Dishes &amp; Legendary Jaipur Eateries</h2>
+  <div class="table-wrap">
+    <table class="blog-table">
+      <thead>
+        <tr>
+          <th>Eatery</th>
+          <th>Area</th>
+          <th>Must-Try Dish</th>
+          <th>Best Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Rawat Mishthan Bhandar</strong></td>
+          <td>Station Road (Near Sindhi Camp)</td>
+          <td>Crispy Pyaaz Kachori &amp; Mawa Kachori</td>
+          <td>Morning 8:30 – 11:00 AM</td>
+        </tr>
+        <tr>
+          <td><strong>Lassiwala (Shop 312)</strong></td>
+          <td>MI Road</td>
+          <td>Thick Sweet/Salted Kulhad Lassi</td>
+          <td>10:00 AM – 3:00 PM (sells out early!)</td>
+        </tr>
+        <tr>
+          <td><strong>Laxmi Mishthan Bhandar (LMB)</strong></td>
+          <td>Johari Bazaar</td>
+          <td>Royal Rajasthani Thali, Paneer Ghewar &amp; Doodh Feni</td>
+          <td>Lunch 12:30 – 2:30 PM</td>
+        </tr>
+        <tr>
+          <td><strong>Pandit Kulfi / Bapu Bazaar Kulfi</strong></td>
+          <td>Hawa Mahal Road / Bapu Bazaar</td>
+          <td>Matka Kesar Pista Kulfi</td>
+          <td>Evening 5:00 – 9:00 PM</td>
+        </tr>
+        <tr>
+          <td><strong>Sahu Chai Wala</strong></td>
+          <td>Chaura Rasta</td>
+          <td>Strong Kulhad Masala Chai</td>
+          <td>Morning or 4:30 PM</td>
+        </tr>
+        <tr>
+          <td><strong>Tapri Central</strong></td>
+          <td>C-Scheme (Opp. Central Park)</td>
+          <td>Cutting Chai, Vada Pav &amp; Rooftop Views</td>
+          <td>Sunset 5:00 – 7:00 PM</td>
+        </tr>
+        <tr>
+          <td><strong>Santosh Bhojnalaya / Spice Court</strong></td>
+          <td>Sindhi Camp / Civil Lines</td>
+          <td>Dal Baati Churma (or Laal Maas at Spice Court)</td>
+          <td>Dinner 7:30 – 9:30 PM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="street-food-hub">2. Masala Chowk &amp; Chokhi Dhani</h2>
+  <p>
+    Want to taste 20+ legendary Jaipur street food stalls inside one clean, open-air courtyard without navigating separate old-city lanes? Visit <strong>Masala Chowk</strong> inside Ram Niwas Garden (right beside Albert Hall Museum). Nominal entry (~₹10) brings together iconic vendors for golgappe, chaat, chole bhature, samosas, dosas, and kulfi — ideal for families.
+  </p>
+  <p>
+    For a grand cultural evening, drive down Tonk Road to <strong>Chokhi Dhani Ethnic Village</strong> (5:00 PM – 11:00 PM) for traditional Rajasthani hospitality, folk performances, and a seated Dal Baati Churma feast. Remember to keep your cab waiting — return rides can be scarce around 10:30 PM.
+  </p>
+
+  <h2 id="best-markets">3. Best Shopping Markets in Jaipur</h2>
+  <div class="spot-grid">
+    <div class="spot-card">
+      <div class="spot-card-head">
+        <h3>Johari Bazaar</h3>
+        <span class="spot-badge">Jewelry</span>
+      </div>
+      <p>Jaipur's historic gem &amp; jewelry district famous for Kundan, Polki, Meenakari, silver trinkets, and bridal lehengas.</p>
+      <div class="spot-meta"><span>📍 Drop: Sanganeri Gate</span><span>🕒 10:30 AM – 8:30 PM</span></div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-card-head">
+        <h3>Bapu Bazaar &amp; Link Road</h3>
+        <span class="spot-badge">Textiles</span>
+      </div>
+      <p>The go-to hub for embroidered camel-leather mojaris (juttis), feather-light Jaipuri razais, Bandhani dupattas, and Sanganeri prints.</p>
+      <div class="spot-meta"><span>📍 Drop: New Gate / Sanganeri Gate</span><span>🕒 10:30 AM – 8:30 PM</span></div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-card-head">
+        <h3>Tripolia Bazaar</h3>
+        <span class="spot-badge">Handicrafts</span>
+      </div>
+      <p>Celebrated for handmade lac bangles (Maniharon Ka Rasta), brassware, utensils, and traditional tie-dye fabrics.</p>
+      <div class="spot-meta"><span>📍 Drop: Tripolia Gate</span><span>🕒 10:30 AM – 8:00 PM</span></div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-card-head">
+        <h3>Kishanpole &amp; Nehru Bazaar</h3>
+        <span class="spot-badge">Local Finds</span>
+      </div>
+      <p>Less touristy lanes ideal for wooden crafts, colorful textiles, everyday kurtis, and authentic block-printed tablecloths.</p>
+      <div class="spot-meta"><span>📍 Drop: Ajmeri Gate</span><span>🕒 10:30 AM – 8:00 PM</span></div>
+    </div>
+  </div>
+
+  <div class="cta-inline">
+    <div>
+      <h3>Shop Hands-Free With a Waiting Cab Boot</h3>
+      <p>Leave shopping bags safely locked in your private AC cab between markets. View <a href="/jaipur-sightseeing-taxi/">Jaipur Sightseeing Cab Rates</a>.</p>
+    </div>
+    <a href={waFoodTour} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Book Shopping Cab &rarr;</a>
+  </div>
+
+  <h2 id="bargaining-tips">4. Smart Shopping &amp; Chauffeur Safety Tips</h2>
+  <div class="info-card">
+    <h4>🛍️ Insider Shopping Etiquette</h4>
+    <ul>
+      <li>• <strong>Check authenticity on jewelry &amp; gems:</strong> Only buy high-value gemstones from certified showrooms with proper GST bills and hallmarking.</li>
+      <li>• <strong>Polite bargaining works in street stalls:</strong> In Bapu Bazaar and Nehru Bazaar, ask prices at 2–3 shops before negotiating calmly.</li>
+      <li>• <strong>Vacuum-pack Jaipuri quilts:</strong> Ask shopkeepers to compress cotton razais — they pack easily into a cabin suitcase!</li>
+      <li>• <strong>Zero forced commission stops:</strong> Our chauffeurs only stop at shops <em>you</em> request — never unrequested detours.</li>
+    </ul>
+  </div>
+  <p>
+    Pair your shopping day with our <a href="/blog/places-to-visit-in-jaipur-complete-guide-2026/">Top 15 Places to Visit in Jaipur</a> and check weather tips in our <a href="/blog/best-time-to-visit-jaipur-weather-festivals-2026/">Best Time to Visit Jaipur Guide</a>.
+  </p>
+</BlogArticleLayout>

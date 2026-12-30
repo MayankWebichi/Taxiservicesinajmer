@@ -1,0 +1,239 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header/Header.astro";
+import Footer from "@/components/Footer/Footer.astro";
+import FAQ from "@/components/FAQ/FAQ.astro";
+import WhatsAppBubble from "@/components/WhatsApp/WhatsAppBubble.astro";
+import MobileBottomBar from "@/components/MobileBottomBar/MobileBottomBar.astro";
+import { business } from "@/data/business";
+import { jaipurPagesList, jaipurBlogsList } from "@/data/jaipur";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from "@/utils/seo";
+import "@/styles/jaipur-pages.css";
+
+const pageTitle = "Jaipur to Delhi Taxi ₹3,999 | IGI Airport, Gurugram & Noida (NH 48 / NE-4)";
+const pageDescription = "Book one-way Jaipur to Delhi & IGI Airport (T1, T2, T3) taxi from ₹3,999. Choose NH 48 or Delhi–Mumbai Expressway (NE-4). AC Dzire, Ertiga, Innova Crysta & Tempo Traveller with 24/7 doorstep pickup.";
+
+const waSedan = createWhatsAppBookingUrl({ pickup: "Jaipur", destination: "Delhi / IGI Airport", vehicle: "AC Sedan (₹3,999)", tripType: "One Way" });
+const waErtiga = createWhatsAppBookingUrl({ pickup: "Jaipur", destination: "Delhi / IGI Airport", vehicle: "Maruti Ertiga (₹5,500)", tripType: "One Way" });
+const waCrysta = createWhatsAppBookingUrl({ pickup: "Jaipur", destination: "Delhi / IGI Airport", vehicle: "Toyota Innova Crysta (₹7,800)", tripType: "One Way" });
+const waTempo = createWhatsAppBookingUrl({ pickup: "Jaipur", destination: "Delhi / IGI Airport", vehicle: "Tempo Traveller 13–17 Seater (₹14,500)", tripType: "One Way" });
+
+const faqs = [
+  {
+    question: "Which is faster from Jaipur to Delhi: NH 48 or Delhi–Mumbai Expressway (NE-4)?",
+    answer: "The Delhi–Mumbai Expressway (NE-4 via Dausa–Sohna) is smoother, has fewer intersections, and often cuts driving time to around 4 to 4.5 hours for South Delhi, Gurugram, and Noida. NH 48 (via Shahpura–Behror–Neemrana) is slightly shorter in distance for West Delhi and IGI Airport depending on live traffic.",
+    category: "Routes" as const
+  },
+  {
+    question: "What is the fixed one-way taxi fare from Jaipur to Delhi IGI Airport?",
+    answer: "One-way fares start at ₹3,999 for an AC Sedan (Dzire/Etios), ₹5,500 for Maruti Ertiga, ₹7,800 for Toyota Innova Crysta, and ₹14,500 for a Tempo Traveller. Highway FASTag tolls, Haryana/Delhi state entry tax (MCD), and parking are paid at actuals.",
+    category: "Pricing" as const
+  },
+  {
+    question: "How much buffer time should I keep for an international flight from IGI T3?",
+    answer: "We recommend departing Jaipur at least 8 to 8.5 hours before an international flight departure (4.5–5 hours drive + traffic buffer + 3 hours airport check-in).",
+    category: "Booking" as const
+  },
+  {
+    question: "Do you offer drops across Gurugram, Noida, Faridabad, and Ghaziabad?",
+    answer: "Yes, we provide doorstep drop anywhere across Delhi NCR including IGI Airport T1/T2/T3, New Delhi Railway Station, Connaught Place, Aerocity, Gurugram CyberHub, and Noida sectors.",
+    category: "Routes" as const
+  }
+];
+
+const serviceSchema = generateServiceSchema({
+  name: "Jaipur to Delhi & IGI Airport Taxi",
+  description: pageDescription,
+  url: `${business.website}/jaipur-to-delhi-taxi/`,
+  price: "3999",
+  priceCurrency: "INR"
+});
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: "Home", url: `${business.website}/` },
+  { name: "Jaipur Tours", url: `${business.website}/jaipur-tour-packages/` },
+  { name: "Jaipur to Delhi Taxi", url: `${business.website}/jaipur-to-delhi-taxi/` }
+]);
+const faqSchema = generateFAQSchema(faqs);
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/jaipur-to-delhi-taxi/"
+  schemaMarkup={[serviceSchema, faqSchema, breadcrumbSchema]}
+>
+  <Header />
+  <main id="main-content">
+    <section class="jp-hero">
+      <div class="container text-center">
+        <span class="jp-pill">NH 48 &amp; Delhi–Mumbai Expressway (NE-4) • 24/7 Service</span>
+        <h1 class="jp-title">Jaipur to Delhi &amp; IGI Airport Taxi</h1>
+        <p class="jp-subtitle">
+          Direct one-way and round-trip AC cabs connecting Jaipur to Delhi NCR, Gurugram, Noida &amp; IGI Airport Terminals 1, 2 &amp; 3 with zero return-fare penalty.
+        </p>
+        <div class="jp-fare-pills">
+          <div class="jp-fare-chip">Dzire / Etios: <strong>₹3,999</strong></div>
+          <div class="jp-fare-chip">Ertiga 6-Seater: <strong>₹5,500</strong></div>
+          <div class="jp-fare-chip">Innova Crysta: <strong>₹7,800</strong></div>
+          <div class="jp-fare-chip">Tempo Traveller: <strong>₹14,500</strong></div>
+        </div>
+        <div class="jp-cta-row">
+          <a href={waSedan} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Book Sedan @ ₹3,999</a>
+          <a href={`tel:${business.phone}`} class="btn btn--outline-light">Call {business.phoneFormatted}</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jp-breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li><a href="/jaipur-tour-packages/">Jaipur Tours</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li aria-current="page">Jaipur to Delhi Taxi</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="jp-section">
+      <div class="container">
+        <div class="jp-grid">
+          <div>
+            <h2 class="jp-heading">One-Way Cab Fares (Jaipur → Delhi / NCR)</h2>
+            <p class="jp-lead">
+              Whether you are catching a flight at Indira Gandhi International Airport (IGI) or heading home to Delhi, Gurugram, or Noida, our verified commercial yellow-plate cabs ensure a smooth, safe, air-conditioned ride with transparent highway billing.
+            </p>
+
+            <div class="jp-cards-2">
+              <article class="jp-card">
+                <span class="jp-badge">Comfort Sedan</span>
+                <h3>Maruti Dzire / Toyota Etios</h3>
+                <div class="jp-price">₹3,999 <small>one-way</small></div>
+                <ul class="jp-list">
+                  <li>✓ 4 Passenger Seats · 2 Large Bags</li>
+                  <li>✓ Chilled AC &amp; Verified Driver</li>
+                  <li>✓ Direct Terminal Drop (T1/T2/T3)</li>
+                </ul>
+                <a href={waSedan} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm jp-full">Book Sedan @ ₹3,999</a>
+              </article>
+
+              <article class="jp-card jp-card--featured">
+                <span class="jp-badge jp-badge--gold">Family Bestseller</span>
+                <h3>Maruti Ertiga (6-Seater)</h3>
+                <div class="jp-price">₹5,500 <small>one-way</small></div>
+                <ul class="jp-list">
+                  <li>✓ 6 Passenger Seats · 3-4 Bags</li>
+                  <li>✓ Rear AC Vents &amp; Reclining Rows</li>
+                  <li>✓ Extra Legroom for 5-Hour Drive</li>
+                </ul>
+                <a href={waErtiga} target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--sm jp-full">Book Ertiga @ ₹5,500</a>
+              </article>
+
+              <article class="jp-card">
+                <span class="jp-badge">Executive VIP</span>
+                <h3>Toyota Innova Crysta</h3>
+                <div class="jp-price">₹7,800 <small>one-way</small></div>
+                <ul class="jp-list">
+                  <li>✓ 6/7 Captain Seats · 5 Bags</li>
+                  <li>✓ Plush Expressway Suspension</li>
+                  <li>✓ Ideal for Business &amp; NRIs</li>
+                </ul>
+                <a href={waCrysta} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm jp-full">Book Crysta @ ₹7,800</a>
+              </article>
+
+              <article class="jp-card">
+                <span class="jp-badge">Group Coach</span>
+                <h3>Tempo Traveller (13–17)</h3>
+                <div class="jp-price">₹14,500 <small>one-way</small></div>
+                <ul class="jp-list">
+                  <li>✓ Pushback Seats &amp; Luggage Bay</li>
+                  <li>✓ Dual Powerful AC System</li>
+                  <li>✓ Ideal for Family &amp; Wedding Groups</li>
+                </ul>
+                <a href={waTempo} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm jp-full">Book Tempo @ ₹14,500</a>
+              </article>
+            </div>
+
+            <h2 class="jp-subheading">Route Comparison: NH 48 vs Delhi–Mumbai Expressway (NE-4)</h2>
+            <div class="jp-table-wrap">
+              <table class="jp-table">
+                <thead>
+                  <tr>
+                    <th>Corridor</th>
+                    <th>Distance</th>
+                    <th>Typical Time</th>
+                    <th>Best For</th>
+                    <th>Popular Food Stops</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>NE-4 Expressway</strong> (via Dausa–Sohna)</td>
+                    <td>~295 km</td>
+                    <td>4 – 4.5 Hours</td>
+                    <td>South Delhi, Noida, Faridabad, Gurugram Golf Course</td>
+                    <td>Wayside modern highway food courts every 50 km</td>
+                  </tr>
+                  <tr>
+                    <td><strong>NH 48 Highway</strong> (via Neemrana–Behror)</td>
+                    <td>~270 km</td>
+                    <td>4.5 – 5.5 Hours</td>
+                    <td>IGI Airport (T1/T2/T3), Aerocity, West Delhi, NH 48 Gurugram</td>
+                    <td>Hotel Highway King, Old Rao Hotel, Neemrana</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="jp-callout">
+              <h3>Coming from Ajmer or Pushkar to Delhi?</h3>
+              <p style="margin:0; font-size:0.92rem; line-height:1.6;">
+                We also run direct non-stop cabs on <a href="/ajmer-to-delhi-taxi/" style="color:var(--color-primary); font-weight:700;">Ajmer to Delhi Airport Taxi (₹5,500)</a> and <a href="/pushkar-to-delhi-airport-taxi/" style="color:var(--color-primary); font-weight:700;">Pushkar to Delhi Airport Taxi (₹5,800)</a> so you never need to switch cars in Jaipur.
+              </p>
+            </div>
+          </div>
+
+          <aside class="jp-sidebar">
+            <div class="jp-side-box jp-side-box--cta">
+              <h3 class="jp-side-title">Route Summary</h3>
+              <div class="jp-side-kv"><span>Origin</span><strong>Jaipur (Any Area)</strong></div>
+              <div class="jp-side-kv"><span>Destination</span><strong>Delhi / IGI / NCR</strong></div>
+              <div class="jp-side-kv"><span>Distance</span><strong>270 – 295 km</strong></div>
+              <div class="jp-side-kv"><span>Travel Time</span><strong>4 – 5 Hours</strong></div>
+              <div class="jp-side-kv"><span>Sedan Fare</span><strong>₹3,999 Fixed</strong></div>
+              <div class="jp-side-actions">
+                <a href={waSedan} target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--sm jp-full">Book on WhatsApp</a>
+                <a href={`tel:${business.phone}`} class="btn btn--outline-primary btn--sm jp-full">Call {business.phoneFormatted}</a>
+              </div>
+            </div>
+
+            <div class="jp-side-box">
+              <h3 class="jp-side-title">More Jaipur Pages</h3>
+              <ul class="jp-side-links">
+                {jaipurPagesList.map((p) => (
+                  <li><a href={p.href}>{p.title} &rarr;</a></li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="jp-side-box">
+              <h3 class="jp-side-title">Jaipur Travel Guides</h3>
+              <ul class="jp-side-links">
+                {jaipurBlogsList.slice(0, 4).map((b) => (
+                  <li><a href={b.href}>{b.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqs} title="Jaipur to Delhi Taxi FAQs" subtitle="Highway & Airport Drop Details" />
+  </main>
+  <Footer />
+  <WhatsAppBubble />
+  <MobileBottomBar />
+</Layout>

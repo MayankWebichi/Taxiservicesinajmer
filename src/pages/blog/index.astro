@@ -5,11 +5,62 @@ import Footer from "@/components/Footer/Footer.astro";
 import WhatsAppBubble from "@/components/WhatsApp/WhatsAppBubble.astro";
 import MobileBottomBar from "@/components/MobileBottomBar/MobileBottomBar.astro";
 import { business } from "@/data/business";
+import { jaipurPagesList } from "@/data/jaipur";
 
-const pageTitle = "Ajmer Taxi Blog | Travel Tips, Route Guides & Cab Fares (2026)";
-const pageDescription = "Explore the official Taxi Services in Ajmer blog. In-depth 2026 travel guides, railway station cab tips, highway toll guides, Pushkar tour fares, and pilgrimage advice.";
+const pageTitle = "Ajmer & Jaipur Taxi Blog | Travel Guides, Itineraries & Cab Fares (2026)";
+const pageDescription = "Explore the official Taxi Services in Ajmer blog. In-depth 2026 travel guides for Jaipur & Ajmer, top places to visit, 2-day itineraries, food & shopping guides, railway station cab tips, and NH 48 highway fares.";
 
 const posts = [
+  {
+    slug: "/blog/best-time-to-visit-jaipur-weather-festivals-2026/",
+    title: "Best Time to Visit Jaipur 2026 — Weather, Festivals & Packing Guide",
+    date: "December 28, 2026",
+    isoDate: "2026-12-28",
+    category: "Jaipur Guides",
+    excerpt: "Compare winter, monsoon & summer weather in Jaipur, plus major festivals like JLF, Teej, Gangaur, and Diwali, packing checklists, and smart AC cab timing tips.",
+    readTime: "7 min read",
+    featured: true
+  },
+  {
+    slug: "/blog/jaipur-to-ajmer-pushkar-same-day-trip-guide/",
+    title: "Jaipur to Ajmer & Pushkar Same-Day Trip 2026 — Itinerary, Timings & Taxi Fare",
+    date: "December 26, 2026",
+    isoDate: "2026-12-26",
+    category: "Pilgrimage & Tourism",
+    excerpt: "Hour-by-hour same-day trip plan from Jaipur to Ajmer Sharif Dargah, Pushkar Lake & Brahma Temple via NH 48, with optional Kishangarh Dumping Yard photo stop and fixed round-trip fares.",
+    readTime: "7 min read",
+    featured: true
+  },
+  {
+    slug: "/blog/best-food-and-markets-in-jaipur-shopping-guide/",
+    title: "Best Food & Shopping Markets in Jaipur 2026 — Dal Baati, Lassi, Johari & Bapu Bazaar",
+    date: "December 24, 2026",
+    isoDate: "2026-12-24",
+    category: "Jaipur Guides",
+    excerpt: "Where locals actually eat and shop in Jaipur: Rawat Pyaaz Kachori, Lassiwala MI Road, LMB, Masala Chowk, Chokhi Dhani, Johari & Bapu Bazaar with smart cab drop tips.",
+    readTime: "8 min read",
+    featured: false
+  },
+  {
+    slug: "/blog/jaipur-2-day-itinerary-travel-guide-2026/",
+    title: "Perfect 2-Day Jaipur Itinerary 2026 — Route Plan, Food Stops & Cab Cost",
+    date: "December 22, 2026",
+    isoDate: "2026-12-22",
+    category: "Jaipur Guides",
+    excerpt: "A chauffeur-tested 2-day route plan covering Old Pink City palaces, Amer & Jaigarh forts, Nahargarh sunset, Chokhi Dhani, Day 3 ideas & exact cab cost breakdown.",
+    readTime: "9 min read",
+    featured: true
+  },
+  {
+    slug: "/blog/places-to-visit-in-jaipur-complete-guide-2026/",
+    title: "Best Places to Visit in Jaipur 2026 — Top 15 Forts, Palaces, Timings & Taxi Guide",
+    date: "December 20, 2026",
+    isoDate: "2026-12-20",
+    category: "Jaipur Guides",
+    excerpt: "Complete guide to Jaipur's top 15 attractions with opening hours, entry fees, composite ticket savings, zone grouping, and Amer Fort upper-courtyard cab tips.",
+    readTime: "10 min read",
+    featured: true
+  },
   {
     slug: "/blog/ajmer-to-pushkar-taxi-fare-guide-2026/",
     title: "Ajmer to Pushkar Taxi Fare Guide 2026 — Cab Rates, Distance & Timing",
@@ -102,7 +153,7 @@ const posts = [
   }
 ];
 
-const categories = ["All", "Pilgrimage & Tourism", "Transit & Railway", "Highway & Routes", "Airport Transfer", "Operator Comparison", "Pricing & Rates"];
+const categories = ["All", "Jaipur Guides", "Pilgrimage & Tourism", "Transit & Railway", "Highway & Routes", "Airport Transfer", "Operator Comparison", "Pilgrimage", "Pricing & Rates"];
 ---
 
 <Layout title={pageTitle} description={pageDescription} canonicalPath="/blog/">
@@ -137,7 +188,7 @@ const categories = ["All", "Pilgrimage & Tourism", "Transit & Railway", "Highway
           <div class="posts-area">
             <div class="posts-grid">
               {posts.map((post) => (
-                <article class={`post-card ${post.featured ? "post-card--featured" : ""}`}>
+                <article class={`post-card ${post.featured ? "post-card--featured" : ""}`} data-blog-cat={post.category}>
                   <div class="post-meta">
                     <span class="post-cat">{post.category}</span>
                     <time datetime={post.isoDate} class="post-date">📅 {post.date}</time>
@@ -160,9 +211,18 @@ const categories = ["All", "Pilgrimage & Tourism", "Transit & Railway", "Highway
           <aside class="blog-sidebar">
             <div class="sidebar-widget">
               <h3 class="widget-title">Browse Topics</h3>
-              <div class="cat-list">
-                {categories.map(cat => (
-                  <span class="cat-tag">{cat}</span>
+              <div class="cat-list" role="tablist" aria-label="Filter blog posts by topic">
+                {categories.map((cat, idx) => (
+                  <button type="button" class={`cat-tag ${idx === 0 ? "is-active" : ""}`} data-cat-filter={cat}>{cat}</button>
+                ))}
+              </div>
+            </div>
+
+            <div class="sidebar-widget popular-routes">
+              <h3 class="widget-title">Jaipur Taxi &amp; Tour Pages</h3>
+              <div class="route-links">
+                {jaipurPagesList.map((jp) => (
+                  <a href={jp.href}>{jp.title} &rarr;</a>
                 ))}
               </div>
             </div>
@@ -201,6 +261,23 @@ const categories = ["All", "Pilgrimage & Tourism", "Transit & Railway", "Highway
   <Footer />
   <WhatsAppBubble />
   <MobileBottomBar />
+  <script is:inline>
+    (function () {
+      const btns = document.querySelectorAll('[data-cat-filter]');
+      const cards = document.querySelectorAll('[data-blog-cat]');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-cat-filter');
+          btns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-blog-cat');
+            card.style.display = (target === 'All' || cat === target) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
 </Layout>
 
 <style>
@@ -440,12 +517,15 @@ const categories = ["All", "Pilgrimage & Tourism", "Transit & Railway", "Highway
     color: var(--color-text);
     font-size: 0.75rem;
     font-weight: 600;
-    padding: 4px 10px;
+    padding: 5px 11px;
     border-radius: var(--radius-full);
+    cursor: pointer;
+    font-family: inherit;
     transition: all 0.2s;
   }
 
-  .cat-tag:hover {
+  .cat-tag:hover,
+  .cat-tag.is-active {
     background: var(--color-primary);
     color: #FFFFFF;
     border-color: var(--color-primary);

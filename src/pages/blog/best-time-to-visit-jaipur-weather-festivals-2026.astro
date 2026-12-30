@@ -1,0 +1,163 @@
+---
+import BlogArticleLayout from "@/components/Blog/BlogArticleLayout.astro";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+
+const waSeason = createWhatsAppBookingUrl({
+  pickup: "Jaipur / Ajmer",
+  tripType: "Jaipur Sightseeing & Rajasthan Tour",
+  customMessage: "Hello! I am planning a Jaipur trip and would like a seasonal cab quotation. My travel dates are:"
+});
+
+const faqs = [
+  {
+    question: "Which month is the absolute best to visit Jaipur?",
+    answer: "November to February is peak perfection in Jaipur, with crisp sunny afternoons (20–26°C), cool evenings ideal for rooftop dining, and major festivals like Diwali, Jaipur Literature Festival, and Kite Festival."
+  },
+  {
+    question: "Is Jaipur worth visiting during the monsoon (July to September)?",
+    answer: "Yes! The Aravalli hills around Amer, Jaigarh, and Nahargarh turn lush emerald green, Man Sagar Lake fills up beautifully around Jal Mahal, hotel prices drop 25–40%, and crowds are much lighter compared to winter."
+  },
+  {
+    question: "How do travelers comfortably sightsee in Jaipur during April–June?",
+    answer: "Use a dedicated AC cab, start Amer Fort right at 8:00 AM, shift midday hours (12–4 PM) to indoor City Palace, Albert Hall, or air-conditioned cafés/markets, and visit Nahargarh Fort, Birla Mandir, and Jal Mahal after 5:00 PM."
+  },
+  {
+    question: "Should I book my Jaipur cab in advance during festivals or long weekends?",
+    answer: "Yes. During Diwali, Christmas/New Year, Jaipur Literature Festival (January), and major wedding dates (Nov–Feb), clean Ertigas, Innova Crystas, and Urbanias sell out days ahead — locking your cab early guarantees fixed pricing."
+  }
+];
+---
+
+<BlogArticleLayout
+  pageTitle="Best Time to Visit Jaipur 2026 — Weather, Festivals & Packing Guide"
+  pageDescription="Month-by-month weather guide for Jaipur in 2026. Compare winter, monsoon & summer seasons, major festivals (JLF, Teej, Gangaur, Diwali), packing checklist & smart AC cab travel tips."
+  canonicalPath="/blog/best-time-to-visit-jaipur-weather-festivals-2026/"
+  category="Seasonal Guide"
+  publishDate="2026-12-28"
+  formattedDate="December 28, 2026"
+  readTime="7 min read"
+  headline="Best Time to Visit Jaipur 2026 — Season-by-Season Weather, Festivals & Packing Guide"
+  lead="Jaipur's desert climate transforms dramatically across the year — from sunlit golden winters and emerald monsoon hills to fiery summer afternoons. Pick the right window for your budget, crowd comfort, and festival wishlist with this local chauffeur guide."
+  breadcrumbLabel="Best Time to Visit Jaipur 2026"
+  sidebarCtaTitle="Lock Seasonal Cab Rates"
+  sidebarCtaDesc="No festival surge pricing! Reserve clean AC Sedans, Ertigas & Crystas for Jaipur & Rajasthan tours in advance."
+  sidebarWaUrl={waSeason}
+  faqs={faqs}
+>
+  <div class="toc-box">
+    <h2 class="toc-title">Seasonal Guide Contents</h2>
+    <ol class="toc-list">
+      <li><a href="#seasons">1. Season-by-Season Weather Breakdown</a></li>
+      <li><a href="#festivals">2. Major Jaipur Festivals Calendar (2026–2027)</a></li>
+      <li><a href="#packing">3. What to Pack for Each Season</a></li>
+      <li><a href="#smart-cab-tips">4. Smart Cab &amp; Route Timing Tips</a></li>
+      <li><a href="#faqs">5. Frequently Asked Questions (FAQs)</a></li>
+    </ol>
+  </div>
+
+  <h2 id="seasons">1. Season-by-Season Comparison</h2>
+  <div class="table-wrap">
+    <table class="blog-table">
+      <thead>
+        <tr>
+          <th>Season</th>
+          <th>Months</th>
+          <th>Day / Night Temp</th>
+          <th>Crowds &amp; Hotel Rates</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Peak Winter</strong></td>
+          <td>Nov – Feb</td>
+          <td>20–26°C / 8–12°C</td>
+          <td>High crowds · Peak prices</td>
+          <td class="price-val">Best Overall Weather</td>
+        </tr>
+        <tr>
+          <td><strong>Shoulder Months</strong></td>
+          <td>Oct &amp; Mar</td>
+          <td>28–34°C / 16–20°C</td>
+          <td>Moderate · Good value</td>
+          <td class="price-val">Great Balance</td>
+        </tr>
+        <tr>
+          <td><strong>Monsoon</strong></td>
+          <td>Jul – Sep</td>
+          <td>28–34°C / 23–26°C</td>
+          <td>Low–Moderate · Budget deals</td>
+          <td class="price-val">Green Forts &amp; Fewer Queues</td>
+        </tr>
+        <tr>
+          <td><strong>Peak Summer</strong></td>
+          <td>Apr – Jun</td>
+          <td>38–45°C / 26–30°C</td>
+          <td>Lowest · Big hotel discounts</td>
+          <td class="price-val">AC Cab + Early Starts Only</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="festivals">2. Iconic Jaipur Festivals Worth Planning Around</h2>
+  <div class="spot-grid">
+    <div class="spot-card">
+      <div class="spot-card-head">
+        <h3>Makar Sankranti (Kite Festival)</h3>
+        <span class="spot-badge">Jan 14</span>
+      </div>
+      <p>Thousands of colorful kites fill the winter sky over Old Jaipur rooftops accompanied by sweet til laddoos and cheerful rooftop music.</p>
+    </div>
+    <div class="spot-card">
+      <div class="spot-card-head">
+        <h3>Jaipur Literature Festival (JLF)</h3>
+        <span class="spot-badge">Late Jan / Early Feb</span>
+      </div>
+      <p>The world's largest free literary gathering draws authors, thinkers, musicians, and travelers from across the globe. Book cabs &amp; stays early!</p>
+    </div>
+    <div class="spot-card">
+      <div class="spot-card-head">
+        <h3>Gangaur &amp; Holi</h3>
+        <span class="spot-badge">March</span>
+      </div>
+      <p>Vibrant royal processions leave City Palace for Gangaur, while Holi fills heritage courtyards with gulal, folk drums, and festive thandai.</p>
+    </div>
+    <div class="spot-card">
+      <div class="spot-card-head">
+        <h3>Teej &amp; Diwali Lights</h3>
+        <span class="spot-badge">Aug &amp; Oct/Nov</span>
+      </div>
+      <p>Monsoon Teej celebrates swings and Ghewar sweets; during Diwali, Jaipur's walled bazaars are judged among India's most beautifully illuminated streets.</p>
+    </div>
+  </div>
+
+  <div class="cta-inline">
+    <div>
+      <h3>Visiting Jaipur on a Peak Weekend or Wedding?</h3>
+      <p>We run both local <a href="/jaipur-sightseeing-taxi/">Jaipur Sightseeing Cabs</a> and large wedding/group fleets (<a href="/wedding-logistics/">Urbania &amp; Tempo Travellers</a>).</p>
+    </div>
+    <a href={waSeason} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Check Cab Availability &rarr;</a>
+  </div>
+
+  <h2 id="packing">3. Quick Packing Checklist</h2>
+  <div class="info-card">
+    <h4>🧳 What to Bring</h4>
+    <ul>
+      <li>• <strong>Winter (Nov–Feb):</strong> Light jacket or shawl for early Amer Fort mornings &amp; breezy Nahargarh sunsets, comfortable walking shoes, sunglasses.</li>
+      <li>• <strong>Monsoon (Jul–Sep):</strong> Grippy sneakers for wet sandstone steps, compact umbrella, breathable cottons.</li>
+      <li>• <strong>Summer (Apr–Jun):</strong> Loose linen/cotton clothing, wide-brim hat, SPF 50 sunscreen, electrolyte sachets, insulated water bottle.</li>
+      <li>• <strong>All Seasons:</strong> A light scarf for temples/mosques and easy slip-on footwear for shrine visits.</li>
+    </ul>
+  </div>
+
+  <h2 id="smart-cab-tips">4. Smart Cab &amp; Route Timing Tips by Season</h2>
+  <ul>
+    <li><strong>Peak Winter Fog (Late Dec – Jan):</strong> If driving between <a href="/jaipur-to-delhi-taxi/">Jaipur and Delhi</a> or <a href="/jaipur-to-agra-taxi/">Jaipur and Agra</a>, keep an extra 45–60 minute buffer for early-morning highway fog on NH 48 / NH 21.</li>
+    <li><strong>Summer Heat Strategy:</strong> Do Amer Fort &amp; Panna Meena Kund right at 8:00 AM, pause inside AC museums or LMB lunch from noon to 4:00 PM, then enjoy sunset &amp; lit-up Albert Hall after 5:30 PM.</li>
+    <li><strong>Combine with Pushkar Fair (Nov):</strong> Every autumn around Kartik Purnima, Pushkar hosts its iconic Camel Fair just 2.5 hrs away via NH 48 — easily linked from <a href="/jaipur-airport-taxi/">Jaipur Airport</a>.</li>
+  </ul>
+  <p>
+    Next step: grab our <a href="/blog/places-to-visit-in-jaipur-complete-guide-2026/">Top 15 Places to Visit in Jaipur</a> and <a href="/blog/jaipur-2-day-itinerary-travel-guide-2026/">2-Day Jaipur Itinerary</a> to lock down your route!
+  </p>
+</BlogArticleLayout>

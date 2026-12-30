@@ -1,0 +1,221 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header/Header.astro";
+import Footer from "@/components/Footer/Footer.astro";
+import FAQ from "@/components/FAQ/FAQ.astro";
+import WhatsAppBubble from "@/components/WhatsApp/WhatsAppBubble.astro";
+import MobileBottomBar from "@/components/MobileBottomBar/MobileBottomBar.astro";
+import { business } from "@/data/business";
+import { jaipurPagesList, jaipurBlogsList } from "@/data/jaipur";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from "@/utils/seo";
+import "@/styles/jaipur-pages.css";
+
+const pageTitle = "Jaipur to Agra Taxi ₹3,800 | Taj Mahal, Fatehpur Sikri & Abhaneri Cab";
+const pageDescription = "Book Jaipur to Agra taxi from ₹3,800 one-way or ₹5,400 same-day return. 240 km via NH 21 with optional Chand Baori (Abhaneri) & Fatehpur Sikri stops. AC Dzire, Ertiga, Innova Crysta & Tempo Traveller.";
+
+const waOneWay = createWhatsAppBookingUrl({ pickup: "Jaipur", destination: "Agra (Taj Mahal)", vehicle: "AC Sedan (₹3,800)", tripType: "One Way" });
+const waReturn = createWhatsAppBookingUrl({ pickup: "Jaipur", destination: "Agra (Same-Day Return)", vehicle: "AC Sedan (₹5,400)", tripType: "Round Trip" });
+const waErtiga = createWhatsAppBookingUrl({ pickup: "Jaipur", destination: "Agra", vehicle: "Maruti Ertiga", tripType: "One Way / Same-Day Return" });
+const waCrysta = createWhatsAppBookingUrl({ pickup: "Jaipur", destination: "Agra", vehicle: "Toyota Innova Crysta", tripType: "One Way / Same-Day Return" });
+
+const faqs = [
+  {
+    question: "How far is Agra from Jaipur by taxi and how long does it take?",
+    answer: "The road distance from Jaipur to Agra via NH 21 is approximately 240 km, taking 4 to 4.5 hours non-stop. With sightseeing halts at Chand Baori (Abhaneri stepwell) and Fatehpur Sikri, plan roughly 6 hours.",
+    category: "Routes" as const
+  },
+  {
+    question: "Is the Taj Mahal closed on Fridays?",
+    answer: "Yes! The Taj Mahal is closed to general visitors every Friday for prayers. If you travel on Friday, you can still visit Agra Fort, Mehtab Bagh sunset viewpoint, Baby Taj, and Fatehpur Sikri.",
+    category: "General" as const
+  },
+  {
+    question: "What is included in the Jaipur to Agra same-day return cab fare?",
+    answer: "Our same-day return package (starting ₹5,400 Sedan) covers the AC vehicle, fuel, driver, doorstep pickup, waiting during Taj Mahal/Agra Fort sightseeing, and optional Abhaneri/Fatehpur Sikri halts. Highway tolls, UP border entry tax, and parking are billed at actual receipts.",
+    category: "Pricing" as const
+  },
+  {
+    question: "Can we continue from Agra directly to Delhi after visiting the Taj Mahal?",
+    answer: "Yes! Many travelers book a Jaipur → Agra → Delhi one-way triangle drop via Yamuna Expressway. Share your dates on WhatsApp for a combined quote.",
+    category: "Booking" as const
+  }
+];
+
+const serviceSchema = generateServiceSchema({
+  name: "Jaipur to Agra Taxi Service",
+  description: pageDescription,
+  url: `${business.website}/jaipur-to-agra-taxi/`,
+  price: "3800",
+  priceCurrency: "INR"
+});
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: "Home", url: `${business.website}/` },
+  { name: "Jaipur Tours", url: `${business.website}/jaipur-tour-packages/` },
+  { name: "Jaipur to Agra Taxi", url: `${business.website}/jaipur-to-agra-taxi/` }
+]);
+const faqSchema = generateFAQSchema(faqs);
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/jaipur-to-agra-taxi/"
+  schemaMarkup={[serviceSchema, faqSchema, breadcrumbSchema]}
+>
+  <Header />
+  <main id="main-content">
+    <section class="jp-hero">
+      <div class="container text-center">
+        <span class="jp-pill">Golden Triangle Highway • NH 21 Corridor</span>
+        <h1 class="jp-title">Jaipur to Agra Taxi (Taj Mahal Day Trip &amp; Drop)</h1>
+        <p class="jp-subtitle">
+          Smooth 240 km drive from the Pink City to the City of the Taj Mahal with optional en-route stops at Chand Baori stepwell (Abhaneri) and Mughal capital Fatehpur Sikri.
+        </p>
+        <div class="jp-fare-pills">
+          <div class="jp-fare-chip">One-Way Sedan: <strong>₹3,800</strong></div>
+          <div class="jp-fare-chip">Same-Day Return: <strong>₹5,400</strong></div>
+          <div class="jp-fare-chip">Ertiga One-Way: <strong>₹5,200</strong></div>
+          <div class="jp-fare-chip">Crysta One-Way: <strong>₹7,200</strong></div>
+        </div>
+        <div class="jp-cta-row">
+          <a href={waReturn} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Book Same-Day Return @ ₹5,400</a>
+          <a href={waOneWay} target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">One-Way Drop @ ₹3,800</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jp-breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li><a href="/jaipur-tour-packages/">Jaipur Tours</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li aria-current="page">Jaipur to Agra Taxi</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="jp-section">
+      <div class="container">
+        <div class="jp-grid">
+          <div>
+            <h2 class="jp-heading">2026 Jaipur to Agra Cab Fare Matrix</h2>
+            <p class="jp-lead">
+              Travel door-to-door between Jaipur and Agra without changing trains or hauling bags at railway junctions. Choose a direct one-way drop or a full-day return Taj Mahal sightseeing cab.
+            </p>
+
+            <div class="jp-table-wrap">
+              <table class="jp-table">
+                <thead>
+                  <tr>
+                    <th>Vehicle Class</th>
+                    <th>Capacity</th>
+                    <th>One-Way Drop</th>
+                    <th>Same-Day Return</th>
+                    <th>Book</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Dzire / Etios Sedan</strong></td>
+                    <td>4 Seats · 2 Bags</td>
+                    <td><strong>₹3,800</strong></td>
+                    <td><strong>₹5,400</strong></td>
+                    <td><a href={waOneWay} target="_blank" rel="noopener noreferrer" style="color:var(--color-primary); font-weight:700;">WhatsApp &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Maruti Ertiga</strong></td>
+                    <td>6 Seats · 3-4 Bags</td>
+                    <td><strong>₹5,200</strong></td>
+                    <td><strong>₹7,200</strong></td>
+                    <td><a href={waErtiga} target="_blank" rel="noopener noreferrer" style="color:var(--color-primary); font-weight:700;">WhatsApp &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Toyota Innova Crysta</strong></td>
+                    <td>6/7 Captain Seats</td>
+                    <td><strong>₹7,200</strong></td>
+                    <td><strong>₹9,800</strong></td>
+                    <td><a href={waCrysta} target="_blank" rel="noopener noreferrer" style="color:var(--color-primary); font-weight:700;">WhatsApp &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tempo Traveller (13–17)</strong></td>
+                    <td>Group Pushback Seats</td>
+                    <td><strong>₹13,000</strong></td>
+                    <td><strong>₹16,500</strong></td>
+                    <td><a href={waReturn} target="_blank" rel="noopener noreferrer" style="color:var(--color-primary); font-weight:700;">WhatsApp &rarr;</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 class="jp-subheading">Recommended En-Route Sightseeing Stops (NH 21)</h2>
+            <div class="jp-cards-2">
+              <article class="jp-card">
+                <span class="jp-badge jp-badge--gold">95 km from Jaipur</span>
+                <h3>Chand Baori Stepwell, Abhaneri</h3>
+                <p>One of India's deepest and most geometric 9th-century stepwells with 3,500 symmetrical steps. Located just 7 km off NH 21 — requires a quick 35-minute detour.</p>
+              </article>
+              <article class="jp-card">
+                <span class="jp-badge jp-badge--gold">40 km before Agra</span>
+                <h3>Fatehpur Sikri</h3>
+                <p>Emperor Akbar's UNESCO-listed red sandstone imperial capital featuring Buland Darwaza, Panch Mahal, and the marble tomb of Salim Chishti.</p>
+              </article>
+            </div>
+
+            <div class="jp-callout">
+              <h3>Ideal Same-Day Jaipur → Agra Itinerary</h3>
+              <ul>
+                <li><strong>06:00 AM:</strong> Doorstep pickup from your Jaipur hotel via NH 21.</li>
+                <li><strong>08:00 AM:</strong> Quick photo halt at Chand Baori, Abhaneri (optional) + highway breakfast.</li>
+                <li><strong>10:15 AM:</strong> Explore Fatehpur Sikri (optional, ~1 hr).</li>
+                <li><strong>12:30 PM:</strong> Arrive in Agra, lunch near Taj East Gate, then Taj Mahal &amp; Agra Fort.</li>
+                <li><strong>05:30 PM:</strong> Depart Agra; reach Jaipur hotel around 10:00 PM. <em>(Remember: Taj Mahal is closed every Friday.)</em></li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="jp-sidebar">
+            <div class="jp-side-box jp-side-box--cta">
+              <h3 class="jp-side-title">Route Summary</h3>
+              <div class="jp-side-kv"><span>Origin</span><strong>Jaipur</strong></div>
+              <div class="jp-side-kv"><span>Destination</span><strong>Agra (Taj Mahal)</strong></div>
+              <div class="jp-side-kv"><span>Highway</span><strong>NH 21</strong></div>
+              <div class="jp-side-kv"><span>Distance</span><strong>~240 km</strong></div>
+              <div class="jp-side-kv"><span>One-Way Sedan</span><strong>₹3,800</strong></div>
+              <div class="jp-side-kv"><span>Same-Day Return</span><strong>₹5,400</strong></div>
+              <div class="jp-side-actions">
+                <a href={waReturn} target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--sm jp-full">Book Return Cab</a>
+                <a href={`tel:${business.phone}`} class="btn btn--outline-primary btn--sm jp-full">Call {business.phoneFormatted}</a>
+              </div>
+            </div>
+
+            <div class="jp-side-box">
+              <h3 class="jp-side-title">More Jaipur Pages</h3>
+              <ul class="jp-side-links">
+                {jaipurPagesList.map((p) => (
+                  <li><a href={p.href}>{p.title} &rarr;</a></li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="jp-side-box">
+              <h3 class="jp-side-title">Jaipur Travel Blogs</h3>
+              <ul class="jp-side-links">
+                {jaipurBlogsList.slice(0, 4).map((b) => (
+                  <li><a href={b.href}>{b.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqs} title="Jaipur to Agra Taxi FAQs" subtitle="Taj Mahal Road Trip Details" />
+  </main>
+  <Footer />
+  <WhatsAppBubble />
+  <MobileBottomBar />
+</Layout>

@@ -1,0 +1,308 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header/Header.astro";
+import Footer from "@/components/Footer/Footer.astro";
+import FAQ from "@/components/FAQ/FAQ.astro";
+import WhatsAppBubble from "@/components/WhatsApp/WhatsAppBubble.astro";
+import MobileBottomBar from "@/components/MobileBottomBar/MobileBottomBar.astro";
+import { business } from "@/data/business";
+import { jaipurAttractions, jaipurSightseeingPackages, jaipurBlogsList, jaipurPagesList } from "@/data/jaipur";
+import { createWhatsAppBookingUrl } from "@/utils/whatsapp";
+import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from "@/utils/seo";
+import "@/styles/jaipur-pages.css";
+
+const pageTitle = "Jaipur Sightseeing Taxi 2026 | Full Day ₹2,200 & Half Day ₹1,400 — Cab Booking";
+const pageDescription = "Book Jaipur local sightseeing taxi from ₹1,400 (half-day) and ₹2,200 (full-day). Cover Amer Fort, Hawa Mahal, City Palace, Jantar Mantar, Jal Mahal, Nahargarh & Chokhi Dhani with AC Dzire, Ertiga, Innova Crysta & Tempo Traveller.";
+
+const waFullDay = createWhatsAppBookingUrl({
+  pickup: "Jaipur Hotel / Station / Airport",
+  tripType: "Full-Day Jaipur Sightseeing (8 Hrs / 80 KM)",
+  customMessage: "Hello! I want to book the Full-Day Jaipur Sightseeing Taxi (8 Hrs / 80 KM). Please share availability for Sedan / Ertiga / Crysta."
+});
+const waHalfDay = createWhatsAppBookingUrl({
+  pickup: "Jaipur Hotel / Station / Airport",
+  tripType: "Half-Day Jaipur Sightseeing (4 Hrs / 40 KM)",
+  customMessage: "Hello! I want to book a Half-Day Jaipur Sightseeing Cab (4 Hrs / 40 KM). Please share rates."
+});
+const waSameDay = createWhatsAppBookingUrl({
+  pickup: "Ajmer / Pushkar",
+  destination: "Jaipur Sightseeing (Round Trip)",
+  tripType: "Same-Day Ajmer to Jaipur Sightseeing",
+  customMessage: "Hello! I want to book a Same-Day Ajmer to Jaipur Sightseeing Cab (round-trip). Please share vehicle options."
+});
+
+const faqs = [
+  {
+    question: "How much does a full-day Jaipur sightseeing taxi cost in 2026?",
+    answer: "Our Full-Day Jaipur Sightseeing package (8 hours / 80 km) costs ₹2,200 for an AC Sedan (Dzire/Etios), ₹3,200 for a 6-seater Maruti Ertiga, ₹4,500 for a Toyota Innova Crysta, and ₹8,000 for a Tempo Traveller. Monument entry fees and parking are paid directly at actuals.",
+    category: "Pricing" as const
+  },
+  {
+    question: "Which monuments are covered in the 8-hour Jaipur city tour cab?",
+    answer: "The standard 8-hour tour covers Amer Fort, Panna Meena Ka Kund, Jal Mahal viewpoint, Hawa Mahal, City Palace, Jantar Mantar, Albert Hall Museum, Birla Mandir, and Patrika Gate. You can swap any stop for Nahargarh Fort, Jaigarh Fort, or walled-city bazaars.",
+    category: "Routes" as const
+  },
+  {
+    question: "Can I book a Jaipur sightseeing cab from Ajmer or Pushkar for a same-day return?",
+    answer: "Yes! Our Same-Day Ajmer ↔ Jaipur tour departs around 7:00 AM via NH 48 (2.25 hrs), covers major Pink City highlights, and returns to Ajmer the same evening starting at ₹3,200 for an AC Sedan.",
+    category: "Booking" as const
+  },
+  {
+    question: "Are extra hours or extra kilometres charged fairly?",
+    answer: "Yes. Beyond the included package limit, extra km is charged transparently at ₹11/km (Sedan), ₹13/km (Ertiga), or ₹18/km (Innova Crysta), and extra waiting/usage hours at ₹150–₹250/hr depending on vehicle class.",
+    category: "Pricing" as const
+  },
+  {
+    question: "Does the driver help with Amer Fort upper parking and walled-city drops?",
+    answer: "Yes. Our experienced local chauffeurs know how to drop you right at Amer Fort's Suraj Pol upper courtyard parking (saving a steep walk) and navigate the narrow gates near Hawa Mahal, City Palace, and Bapu Bazaar.",
+    category: "General" as const
+  }
+];
+
+const serviceSchema = generateServiceSchema({
+  name: "Jaipur Sightseeing Taxi Service",
+  description: pageDescription,
+  url: `${business.website}/jaipur-sightseeing-taxi/`,
+  price: "1400",
+  priceCurrency: "INR"
+});
+
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: "Home", url: `${business.website}/` },
+  { name: "Jaipur Sightseeing Taxi", url: `${business.website}/jaipur-sightseeing-taxi/` }
+]);
+
+const faqSchema = generateFAQSchema(faqs);
+const categories = ["All", "Fort", "Palace", "Temple", "Museum", "Lake", "Landmark", "Market", "Culture"];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/jaipur-sightseeing-taxi/"
+  schemaMarkup={[serviceSchema, faqSchema, breadcrumbSchema]}
+>
+  <Header />
+  <main id="main-content">
+    <section class="jp-hero">
+      <div class="container text-center">
+        <span class="jp-pill">Pink City Sightseeing • Verified Chauffeurs Since 2008</span>
+        <h1 class="jp-title">Jaipur Sightseeing Taxi &amp; Local Cab Packages</h1>
+        <p class="jp-subtitle">
+          Explore Amer Fort, Hawa Mahal, City Palace, Jantar Mantar, Nahargarh Sunset &amp; Chokhi Dhani in a private AC cab with zero rushing and transparent fixed rates.
+        </p>
+        <div class="jp-fare-pills">
+          <div class="jp-fare-chip">Half-Day (4 Hr): <strong>₹1,400</strong></div>
+          <div class="jp-fare-chip">Full-Day (8 Hr): <strong>₹2,200</strong></div>
+          <div class="jp-fare-chip">Royal Forts (12 Hr): <strong>₹3,000</strong></div>
+          <div class="jp-fare-chip">Ajmer ↔ Jaipur Day Trip: <strong>₹3,200</strong></div>
+        </div>
+        <div class="jp-cta-row">
+          <a href={waFullDay} target="_blank" rel="noopener noreferrer" class="btn btn--gold">Book Full-Day Cab @ ₹2,200</a>
+          <a href={`tel:${business.phone}`} class="btn btn--outline-light">Call {business.phoneFormatted}</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jp-breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li><a href="/jaipur-tour-packages/">Jaipur Tours</a></li>
+          <li aria-hidden="true">&rsaquo;</li>
+          <li aria-current="page">Jaipur Sightseeing Taxi</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="jp-section">
+      <div class="container">
+        <div class="jp-grid">
+          <div>
+            <h2 class="jp-heading">Choose Your Jaipur Sightseeing Cab Package</h2>
+            <p class="jp-lead">
+              Whether you are staying in Jaipur, landing at Jaipur International Airport (JAI), or planning a same-day escape from Ajmer or Pushkar, our air-conditioned yellow-plate cabs deliver doorstep pickup and flexible stops across the Pink City.
+            </p>
+
+            <div class="jp-cards-2">
+              {jaipurSightseeingPackages.map((pkg) => {
+                const waUrl = createWhatsAppBookingUrl({
+                  pickup: pkg.id === "ajmer-jaipur-sameday" ? "Ajmer / Pushkar" : "Jaipur",
+                  tripType: pkg.title,
+                  customMessage: `Hello! I want to book the "${pkg.title}" (${pkg.duration}). Sedan rate shown: ${pkg.sedan}. Please confirm cab availability.`
+                });
+                return (
+                  <article class={`jp-card ${pkg.featured ? "jp-card--featured" : ""}`}>
+                    <span class={`jp-badge ${pkg.featured ? "jp-badge--gold" : ""}`}>{pkg.badge}</span>
+                    <h3>{pkg.title}</h3>
+                    <p><strong>{pkg.duration}</strong> — {pkg.note}</p>
+                    <div class="jp-mini-rates">
+                      <div><span>Sedan:</span><strong>{pkg.sedan}</strong></div>
+                      <div><span>Ertiga:</span><strong>{pkg.ertiga}</strong></div>
+                      <div><span>Crysta:</span><strong>{pkg.crysta}</strong></div>
+                      <div><span>Tempo:</span><strong>{pkg.tempo}</strong></div>
+                    </div>
+                    <ul class="jp-list">
+                      {pkg.places.map((pl) => <li>✓ {pl}</li>)}
+                    </ul>
+                    <a href={waUrl} target="_blank" rel="noopener noreferrer" class={`btn btn--sm jp-full ${pkg.featured ? "btn--gold" : "btn--primary"}`}>
+                      Book on WhatsApp &rarr;
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div class="jp-callout">
+              <h3>Smart Jaipur Sightseeing Notes (No Hidden Surprises)</h3>
+              <ul>
+                <li><strong>Included:</strong> Clean AC commercial vehicle, fuel, doorstep hotel/station pickup &amp; experienced chauffeur.</li>
+                <li><strong>Excluded (Actuals):</strong> Monument entry tickets, camera/jeep fees at Amer Fort, and parking receipts.</li>
+                <li><strong>Chokhi Dhani / Night Dinner:</strong> Pre-book wait time on the 12-hour package so you never struggle for a late-night cab on Tonk Road.</li>
+                <li><strong>Best Hours:</strong> Start by 8:00 AM to beat midday heat and reach Amer Fort before tour bus crowds peak.</li>
+              </ul>
+            </div>
+
+            <h2 class="jp-subheading">Vehicle Fare Comparison for Jaipur Local Tours</h2>
+            <div class="jp-table-wrap">
+              <table class="jp-table">
+                <thead>
+                  <tr>
+                    <th>Vehicle Class</th>
+                    <th>Seats / Luggage</th>
+                    <th>Half-Day (4h/40km)</th>
+                    <th>Full-Day (8h/80km)</th>
+                    <th>Extra KM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Dzire / Etios</strong></td>
+                    <td>4 Seats · 2 Bags</td>
+                    <td>₹1,400</td>
+                    <td><strong>₹2,200</strong></td>
+                    <td>₹11/km</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Maruti Ertiga</strong></td>
+                    <td>6 Seats · 3-4 Bags</td>
+                    <td>₹2,000</td>
+                    <td><strong>₹3,200</strong></td>
+                    <td>₹13/km</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Toyota Innova Crysta</strong></td>
+                    <td>6-7 Seats · 4+ Bags</td>
+                    <td>₹2,800</td>
+                    <td><strong>₹4,500</strong></td>
+                    <td>₹18/km</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tempo Traveller / Urbania</strong></td>
+                    <td>13–17 Pushback Seats</td>
+                    <td>₹5,500</td>
+                    <td><strong>₹8,000</strong></td>
+                    <td>₹26–₹35/km</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="jp-sidebar">
+            <div class="jp-side-box jp-side-box--cta">
+              <h3 class="jp-side-title">Quick Booking Desk</h3>
+              <div class="jp-side-kv"><span>Service Hours</span><strong>24/7 All Days</strong></div>
+              <div class="jp-side-kv"><span>Advance Payment</span><strong>₹0 Required</strong></div>
+              <div class="jp-side-kv"><span>Full-Day Sedan</span><strong>₹2,200</strong></div>
+              <div class="jp-side-kv"><span>Half-Day Sedan</span><strong>₹1,400</strong></div>
+              <div class="jp-side-kv"><span>Ajmer Day Return</span><strong>₹3,200</strong></div>
+              <div class="jp-side-actions">
+                <a href={waHalfDay} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm jp-full">Half-Day Quote</a>
+                <a href={waSameDay} target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--sm jp-full">Ajmer → Jaipur Day Trip</a>
+                <a href={`tel:${business.phone}`} class="btn btn--outline-primary btn--sm jp-full">Call {business.phoneFormatted}</a>
+              </div>
+            </div>
+
+            <div class="jp-side-box">
+              <h3 class="jp-side-title">Jaipur Travel Blogs</h3>
+              <ul class="jp-side-links">
+                {jaipurBlogsList.map((b) => (
+                  <li><a href={b.href}>{b.title}</a></li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="jp-side-box">
+              <h3 class="jp-side-title">More Jaipur Pages</h3>
+              <ul class="jp-side-links">
+                {jaipurPagesList.map((p) => (
+                  <li><a href={p.href}>{p.title} &rarr;</a></li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="jp-section jp-section--cream" id="attractions">
+      <div class="container">
+        <div class="text-center" style="max-width: 720px; margin: 0 auto 20px;">
+          <h2 class="jp-heading">Top 15 Jaipur Sightseeing Places You Can Cover</h2>
+          <p class="jp-lead">Filter by category to build your ideal custom cab itinerary with timings, fees, and chauffeur drop tips.</p>
+        </div>
+
+        <div class="jp-filter-bar" role="tablist" aria-label="Filter Jaipur attractions">
+          {categories.map((cat, idx) => (
+            <button type="button" class={`jp-filter-btn ${idx === 0 ? "is-active" : ""}`} data-attr-filter={cat.toLowerCase()}>
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div class="jp-cards-3" id="jp-attractions-grid">
+          {jaipurAttractions.map((spot) => (
+            <article class="jp-card" data-attr-cat={spot.category.toLowerCase()}>
+              <span class="jp-badge">{spot.category}</span>
+              <h3>{spot.name}</h3>
+              <p>{spot.description}</p>
+              <p style="font-size: 0.82rem; color: var(--color-primary); margin-bottom: 10px;">
+                <strong>Cab Tip:</strong> {spot.taxiTip}
+              </p>
+              <div class="jp-meta-row">
+                <span>🕒 {spot.timing}</span>
+                <span>🎟️ {spot.entryFee}</span>
+                <span>⏱️ {spot.duration}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqs} title="Jaipur Sightseeing Taxi FAQs" subtitle="Clear Answers Before You Book" />
+  </main>
+  <Footer />
+  <WhatsAppBubble />
+  <MobileBottomBar />
+
+  <script is:inline>
+    (function () {
+      const btns = document.querySelectorAll('[data-attr-filter]');
+      const cards = document.querySelectorAll('[data-attr-cat]');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-attr-filter');
+          btns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-attr-cat');
+            card.style.display = (target === 'all' || cat === target) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</Layout>
